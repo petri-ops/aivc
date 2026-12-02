@@ -62,8 +62,9 @@ Rules:
   - web source → `papers/originals/*.html` + `.source.md` with URL, fetch date, SHA256, exact passages/tables;
   - PDF source → PDF SHA256 + rendered figure/table pages under `content/素材/**/originals/`.
 - Include key original figures/pages in the article when the argument depends on them; label generated charts as repro/visualization.
-- Section titles are content-specific, not a fixed template. Avoid generic labels such as `关键属性`, `成分拆解`, `关键观察`, `实践要点`, `严格复现`, `证据链与图表说明`.
-- Use titles that a bioinformatics engineer can scan directly, e.g. `问题设定与适用边界`, `评测设置与参照系`, `指标拆解与获胜管线`, `结果与误差结构`, `工程含义`, `结论`. The exact headings should match the article's actual content.
+- Section titles must be generated from the article's actual content, not copied from a fixed template. Avoid generic labels such as `关键属性`, `成分拆解`, `关键观察`, `实践要点`, `严格复现`, `证据链与图表说明`.
+- There is no required section count or order. Keep only the sections the argument needs; add, merge, rename, reorder, or remove sections as the content requires.
+- Good headings are specific and scannable for a bioinformatics engineer, e.g. `VCC 2026 在评什么`, `参照系决定分数怎么读`, `冠军管线为什么不是单一模型`, `细胞背景迁移才是缺口`, `对评测设计的启示`. These are examples, not a title list.
 - Do **not** put data-verification paths, shell commands, `check_figs` output, SHA256 values, or local snapshot paths in the reader-facing article body. Those belong in `papers/originals/`, `repro_transcript.txt`, and the GitHub repository. Article正文只保留自然来源说明、原文图注和必要的来源链接。
 - `content/笔记/` holds both long-form trial notes and XHS正文 drafts.
 - `output/` is generated only; rebuild via `pipeline/build_lab_site.py` and `pipeline/build_xhs_console.py`.

@@ -17,7 +17,7 @@ source: "Arc Institute, Virtual Cell Challenge 2026: Winners and Wrap-Up, 2026-1
 
 这篇拆解 VCC 2026（Virtual Cell Challenge，虚拟细胞挑战赛）的官方结果：分数怎么算、谁在赢、模型与实测差多远。所有数字来自 Arc Institute 官方总结原文，属一手来源。
 
-## 0 这篇文章回答什么
+## 0 读前定位
 
 | 字段 | 内容 |
 |---|---|
@@ -27,7 +27,7 @@ source: "Arc Institute, Virtual Cell Challenge 2026: Winners and Wrap-Up, 2026-1
 | 来源 | Arc Institute, *Virtual Cell Challenge 2026: Winners and Wrap-Up*（2026-11-20） |
 | 边界 | 解读官方结果，不把图表解读成独立评测 |
 
-## 1 问题设定与适用边界
+## 1 VCC 2026 在评什么
 
 VCC 是围绕扰动响应预测的公开评测。2026 年这一届的任务是零样本跨细胞系预测：组织方只给验证细胞系的数据，测试细胞系不提供训练集。
 
