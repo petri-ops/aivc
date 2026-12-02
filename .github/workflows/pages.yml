@@ -23,6 +23,8 @@ jobs:
         with:
           python-version: "3.12"
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Install deps
         run: |
