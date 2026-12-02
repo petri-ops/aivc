@@ -1,9 +1,13 @@
 010 omnivcbench · 素材复现记录
 ================================
 
-数据来源（一手论文 PDF 抽取文本）
-  AIVC-Publish/papers/OmniVCBench_extracted.txt
+数据来源（一手论文 PDF 与原文快照）
   原论文：OmniVCBench, ICLR 2027, arXiv:2609.37773
+  本地 PDF：AIVC-Publish/papers/OmniVCBench_arXiv2026.pdf
+  PDF SHA256：cc8cc4f621c309e0e47d41c5172e21bb0b3f68651579ffbd8d134b7f5d38d1c1
+  原文说明：AIVC-Publish/papers/originals/OmniVCBench.source.md
+  原页截图：content/素材/papers/010-omnivcbench/originals/
+  抽取文本：AIVC-Publish/papers/OmniVCBench_extracted.txt
   本地笔记（二手）：AIVC-Publish/notes/虚拟细胞学习笔记.md 第七节
 
 使用的公布数值（全部来自论文原文）

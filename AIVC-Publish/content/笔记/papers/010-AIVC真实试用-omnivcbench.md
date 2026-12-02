@@ -6,11 +6,11 @@ cover: "content/素材/papers/010-omnivcbench/fig1_model_comparison.png"
 date: "2026-12-01"
 status: "source-check"
 role: "paper-review"
-note: "数字来自 OmniVCBench 论文原文 Table 2 / §4.2 / Appendix A.9；本篇为论文解读，未重跑评测"
+note: "已复核论文 PDF 原文、Table 2 与 Figure 1/2 原页；本篇为论文解读，未重跑评测"
 theme: "预测能力强，不等于会解释实验图表"
 purpose: "读者读完后知道 AIVC 的解释层仍然很弱"
-practice: "从论文原文抽取数字并重画模型对照和 L1/L2/L3 分解图"
-evidence: "papers/OmniVCBench_arXiv2026.pdf；papers/OmniVCBench_extracted.txt；content/素材/papers/010-omnivcbench/repro_transcript.txt"
+practice: "复核论文 PDF 原页，抽取原文数字并重画模型对照和 L1/L2/L3 分解图"
+evidence: "papers/originals/OmniVCBench.source.md；papers/OmniVCBench_arXiv2026.pdf；content/素材/papers/010-omnivcbench/originals/；repro_transcript.txt"
 ---
 
 # 010｜OmniVCBench 解读：最强模型看实验图表只有 3.28 分
@@ -23,15 +23,15 @@ evidence: "papers/OmniVCBench_arXiv2026.pdf；papers/OmniVCBench_extracted.txt�
 |---|---|
 | 主题 | 预测能力强，不等于会解释实验图表 |
 | 目的 | 读者读完后知道 AIVC 的解释层仍然很弱 |
-| 实践 | 从论文原文抽取数字并重画模型对照和 L1/L2/L3 分解图 |
-| 证据 | `papers/OmniVCBench_arXiv2026.pdf`；`papers/OmniVCBench_extracted.txt`；`repro_transcript.txt` |
-| 边界 | 论文解读，未重跑 OmniVCBench |
+| 实践 | 复核论文 PDF 原页，抽取原文数字并重画模型对照和 L1/L2/L3 分解图 |
+| 证据 | `papers/originals/OmniVCBench.source.md`；论文 PDF；`010-omnivcbench/originals/`；`repro_transcript.txt` |
+| 边界 | 已核对论文原页；未下载 6077 题数据集，未重跑 OmniVCBench |
 
 ## 1 功能定位与适用范围
 
 - 适用：理解 AIVC 的「解释层」现状，判断多模态大模型能不能当生物学推理的助手。
 - 不适用：当作扰动预测能力的排名。这里测的是读图与推理，不是表达谱预测。
-- 口径：`papers/OmniVCBench_extracted.txt`（论文 PDF 抽取文本，一手）；`notes/虚拟细胞学习笔记.md` §七（二手，仅作交叉核对）。
+- 口径：`papers/OmniVCBench_arXiv2026.pdf` 与 `papers/originals/OmniVCBench.source.md`；`notes/虚拟细胞学习笔记.md` 只作二次核对。
 
 ## 2 关键属性
 
@@ -52,9 +52,23 @@ evidence: "papers/OmniVCBench_arXiv2026.pdf；papers/OmniVCBench_extracted.txt�
 
 **双轨评测：选择题和开放题。** 每个题既能做六选一，也能写开放回答。开放回答由 AIVC-Judge 按任务给分。作者还把模型实际犯的错做成 MCQ 干扰项（MDHNM），让选择题贴近真实错误。两条轨在 11 个共享模型上相关系数 Spearman ρ 0.964，看着很像；但只看四个闭源模型，相关性掉到 Pearson r 0.208，还出现排名倒挂。也就是说选择题能粗略反映开放题，但在头部模型之间不可靠。
 
+![论文 Figure 1 原页](../../素材/papers/010-omnivcbench/originals/paper-page-02.png)
+
+> 论文 Figure 1 原页：AIVC workflow 中的解释层位置。来源与 SHA256 见 `papers/originals/OmniVCBench.source.md`。
+
+![论文 Figure 2 原页](../../素材/papers/010-omnivcbench/originals/paper-page-05.png)
+
+> 论文 Figure 2 原页：数据构建与双轨评测流程。
+
 ![模型对照](../../素材/papers/010-omnivcbench/fig1_model_comparison.png)
 
+> 程序化复现图：数值来自论文 Table 2 / §4.2，脚本见 `make_figs.py`。
+
 **头部模型也只拿 3.28。** GPT-5.6-sol 两条轨都排第一，MCQ 55.1%，开放题 3.28/5。开权重模型 MCQ 落在 15.9% 到 33.8%，开放题全部低于 2.40。差距明显，但头部模型自己也没到能用的水平。3.28 分放在 1 到 5 的量表里，大概就是「说对了一部分，机制讲不全」。
+
+![论文 Table 2 原页](../../素材/papers/010-omnivcbench/originals/paper-page-08.png)
+
+> 论文 Table 2 原页：本文使用的 MCQ / AIVC-Judge 数字以此表为准。
 
 **L2 到 L3 掉得最狠。** GPT-5.6-sol 的开放题分数，L2 是 3.68，L3 掉到 2.76。MCQ 也是 L2 60.6%、L3 44.2%。解释已有结果还行，自己提假设就明显不行。有意思的是，掉分集中在「没给提示的批判性」维度；在附录一个冻结的 24 题小样本里，同样的回答又拿到 4.75 到 4.83。这说明分数下滑有一部分是评分场景造成的，不完全是回答质量。这一点作者自己标了出来，读分数时要留个心眼。
 

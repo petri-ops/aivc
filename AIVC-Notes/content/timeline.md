@@ -30,3 +30,5 @@
 - 真实性分层固化到 skill：`navigation` 不算正式文章，`source-check` / `code-practice` 才算正式文章，`partial-real` 表示证据链不完整；
 - 000 从 `full-real` 降级为 `navigation`，图 2 明确为内部结构示意，不作为证据图；
 - 001 / 004 / 010 状态改为 `source-check`，002 维持 `partial-real`；当前还没有 `code-practice` 文章。
+- 原文复核规则加入 skill：正式 `source-check` 文章必须保存原文快照 / SHA256，关键图表使用原文图并标注，程序图标为 repro/visualization。
+- 001 / 004 接入 VCC 2026 官方 HTML 快照、`.source.md` 与官方关键图；010 接入 OmniVCBench PDF SHA256、Figure 1/2 与 Table 2 原页截图。

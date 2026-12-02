@@ -1,10 +1,12 @@
 004 zero-shot-audit · 素材复现记录
 ===================================
 
-数据来源（一手转述，官方总结口径）
-  AIVC-Publish/notes/虚拟细胞学习笔记.md 第七节
+数据来源（官方原文快照）
   原始来源：Arc Institute, Virtual Cell Challenge 2026: Winners and Wrap-Up
   https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up
+  原文快照：AIVC-Publish/papers/originals/VCC2026_wrapup.source.md
+  HTML 快照：AIVC-Publish/papers/originals/VCC2026_wrapup.html
+  二次核对：AIVC-Publish/notes/虚拟细胞学习笔记.md 第七节
 
 使用的公布数值
   测试面板 300 个敲低靶点，其中 129 个与验证面板共享，171 个是新的

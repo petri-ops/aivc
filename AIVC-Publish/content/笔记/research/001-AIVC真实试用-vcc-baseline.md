@@ -6,11 +6,11 @@ cover: "content/素材/research/001-vcc-baseline/fig1_six_metrics.png"
 date: "2026-12-01"
 status: "source-check"
 role: "evidence-check"
-note: "数据来自 VCC 2026 官方总结原文；图表由官方公布数值程序化生成，未做二次实验"
+note: "已复核 Arc Institute 官方总结原文快照；数值表与官方关键图均入库，未重跑赛事"
 theme: "冠军分 0.4399 是相对参照系，不是准确率"
 purpose: "读者读完后能解释 VCC 分数和混合管线为什么重要"
-practice: "用 VCC 2026 官方总结数值重画六指标参照与相似度图"
-evidence: "VCC 2026 官方总结；content/素材/research/001-vcc-baseline/repro_transcript.txt"
+practice: "复核官方原文与关键图，并用官方数值表重画六指标和相似度图"
+evidence: "papers/originals/VCC2026_wrapup.source.md；papers/originals/VCC2026_wrapup.html；content/素材/research/001-vcc-baseline/originals/；repro_transcript.txt"
 ---
 
 # 001｜VCC 2026 结果拆解：冠军分数与混合管线的证据
@@ -23,9 +23,9 @@ evidence: "VCC 2026 官方总结；content/素材/research/001-vcc-baseline/repr
 |---|---|
 | 主题 | 冠军分 0.4399 是相对参照系，不是准确率 |
 | 目的 | 读者读完后能解释 VCC 分数和混合管线为什么重要 |
-| 实践 | 用 VCC 2026 官方总结数值重画六指标参照与相似度图 |
-| 证据 | VCC 2026 官方总结；`content/素材/research/001-vcc-baseline/repro_transcript.txt` |
-| 边界 | 未重跑竞赛，只核查官方总结并程序化复现图表 |
+| 实践 | 复核 Arc Institute 原文快照，下载官方关键图，并用官方数值表重画六指标和相似度图 |
+| 证据 | `papers/originals/VCC2026_wrapup.source.md`；`VCC2026_wrapup.html`；`001-vcc-baseline/originals/`；`repro_transcript.txt` |
+| 边界 | 已核对官方页面原文与关键图；未重跑竞赛，也未获取测试集真值 |
 
 ## 1 功能定位与适用范围
 
@@ -33,7 +33,7 @@ VCC 是围绕扰动响应预测的公开评测。2026 年这一届的任务是�
 
 - 适用：判断当前 AIVC（AI Virtual Cell，AI 虚拟细胞）在扰动预测上的真实水平，理解竞赛分数的参照系。
 - 不适用：直接作为模型选型依据。前三名中只有部分方法公开了实现，公开数据也不完整。
-- 口径：官方总结原文 https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up ；本地核对见 `notes/虚拟细胞学习笔记.md` 第七节。
+- 口径：官方总结原文 https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up ；本地原文快照见 `papers/originals/VCC2026_wrapup.source.md`，HTML 快照见 `papers/originals/VCC2026_wrapup.html`。`notes/虚拟细胞学习笔记.md` 只作二次核对，不作为权威来源。
 
 ## 2 关键属性
 
@@ -54,17 +54,30 @@ VCC 是围绕扰动响应预测的公开评测。2026 年这一届的任务是�
 
 **总分归一化。** 每个指标在细胞系内缩放到 0 到 1 的区间，6 项指标 × 3 个测试细胞系做非加权平均。参照只用一半细胞，所以单项分数可以超过 1；MSE 被截断在 0 到 1 的区间内。
 
-**前三名的结构。** 冠军 BioInsight 用协变量校正回归、随机效应 meta 分析、SVD/ridge 校正与合成细胞；亚军 FlowState 只用公开数据，三个分支分别管排序、方向、幅度；季军 X-team 使用 X-Cell Transfer 管线。三者都是模块化管线，没有单一端到端模型。
+**前三名的结构。** 冠军 BioInsight 用协变量校正回归、随机效应 meta 分析、SVD/ridge 校正与合成细胞；亚军 FlowState 只用公开数据，三个分支分别管排序、方向、幅度；季军 X-team 使用 X-Cell Transfer 管线。三者都是模块化管线，没有单一端到端模型。官方页面给出了三支队伍的图示，见下方原图。
+
+![BioInsight 官方图](../../素材/research/001-vcc-baseline/originals/bioinsight-ai-lab.png)
+![FlowState 官方图](../../素材/research/001-vcc-baseline/originals/flowstate.png)
+![X-team 官方图](../../素材/research/001-vcc-baseline/originals/x-team.png)
+
+> 三张官方方法图均来自 Arc Institute wrap-up 页面，URL 与 SHA256 见 `papers/originals/VCC2026_wrapup.source.md`。
+
+![官方六指标图](../../素材/research/001-vcc-baseline/originals/evaluation-metrics.png)
+
+> 官方原文图：`evaluation-metrics.png`，来源 URL 与 SHA256 见 `papers/originals/VCC2026_wrapup.source.md`。
 
 ![六指标拆解](../../素材/research/001-vcc-baseline/fig1_six_metrics.png)
+
+> 程序化复现图：数值来自官方原文表格，未插值；脚本见 `make_figs.py`。
 
 ## 4 严格复现与证据链
 
 数据核对路径与出图命令：
 
 ```powershell
-# 一手来源：Arc Institute 官方总结（网页全文已抓取到本地笔记）
-# 本地核对：AIVC-Publish/notes/虚拟细胞学习笔记.md 第七节
+# 一手来源：Arc Institute 官方总结
+# 原文快照：papers/originals/VCC2026_wrapup.source.md
+# HTML 快照：papers/originals/VCC2026_wrapup.html
 cd AIVC-Publish/content/素材/research/001-vcc-baseline
 python make_figs.py
 python "$HOME\.workbuddy\skills\bioSkills-figure-quality\check_figs.py" make_figs.py

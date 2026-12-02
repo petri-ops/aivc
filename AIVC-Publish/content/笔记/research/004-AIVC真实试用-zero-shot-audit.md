@@ -6,11 +6,11 @@ cover: "content/素材/research/004-zero-shot-audit/fig1_target_coverage.png"
 date: "2026-12-01"
 status: "source-check"
 role: "evidence-check"
-note: "数字来自 VCC 2026 官方总结原文；本篇核查「零样本」的定义边界，未做二次实验"
+note: "已复核 Arc Institute 官方总结原文快照；本篇核查「零样本」的定义边界，未做二次实验"
 theme: "VCC 2026 的零样本是跨细胞系，不是未见靶点"
 purpose: "读者读完后能解释零样本水分在哪里"
-practice: "用官方公布的靶点覆盖和相似度数值重画两张核查图"
-evidence: "VCC 2026 官方总结；content/素材/research/004-zero-shot-audit/repro_transcript.txt"
+practice: "复核官方原文快照，并用官方公布的靶点覆盖和相似度数值重画两张核查图"
+evidence: "papers/originals/VCC2026_wrapup.source.md；papers/originals/VCC2026_wrapup.html；content/素材/research/004-zero-shot-audit/repro_transcript.txt"
 ---
 
 # 004｜VCC 2026 零样本核查：靶点在别的细胞系里都测过
@@ -23,15 +23,15 @@ VCC 2026 反复强调一个设定：零样本跨细胞系，测试细胞系不�
 |---|---|
 | 主题 | VCC 2026 的零样本是跨细胞系，不是未见靶点 |
 | 目的 | 读者读完后能解释零样本水分在哪里 |
-| 实践 | 用官方公布的靶点覆盖和相似度数值重画两张核查图 |
-| 证据 | VCC 2026 官方总结；`content/素材/research/004-zero-shot-audit/repro_transcript.txt` |
-| 边界 | 未重新评测模型，只核查官方公布数字的口径 |
+| 实践 | 复核 Arc Institute 原文快照，并用官方数值重画两张核查图 |
+| 证据 | `papers/originals/VCC2026_wrapup.source.md`；`VCC2026_wrapup.html`；`repro_transcript.txt` |
+| 边界 | 已核对官方页面原文；未独立核对 Replogle / X-Atlas 原始矩阵，未重新评测模型 |
 
 ## 1 功能定位与适用范围
 
 - 适用：理解 VCC 2026 的难度边界，判断一个「零样本」结果到底证明了什么。
 - 不适用：否定赛事价值。零样本跨细胞系本身仍难，只是难的地方和直觉不同。
-- 口径：`notes/虚拟细胞学习笔记.md` §七（VCC 2026 官方总结原文，一手）。
+- 口径：官方 URL https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up ；原文快照 `papers/originals/VCC2026_wrapup.source.md`。`notes/虚拟细胞学习笔记.md` 只作二次核对。
 
 ## 2 关键属性
 
@@ -61,8 +61,9 @@ VCC 2026 反复强调一个设定：零样本跨细胞系，测试细胞系不�
 数据核对路径与出图命令：
 
 ```powershell
-# 一手来源：Arc Institute 官方总结（网页全文已抓取到本地笔记）
-# 本地核对：AIVC-Publish/notes/虚拟细胞学习笔记.md 第七节
+# 一手来源：Arc Institute 官方总结
+# 原文快照：papers/originals/VCC2026_wrapup.source.md
+# HTML 快照：papers/originals/VCC2026_wrapup.html
 cd AIVC-Publish/content/素材/research/004-zero-shot-audit
 python make_figs.py
 python "$HOME\.workbuddy\skills\bioSkills-figure-quality\check_figs.py" make_figs.py

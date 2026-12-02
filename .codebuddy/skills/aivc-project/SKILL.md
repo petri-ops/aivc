@@ -123,6 +123,18 @@ Rules:
 - AI-generated summaries, AI-generated diagrams, and template aesthetics are **not practice** by themselves. They may support an article but cannot be the reason an article exists.
 - An article is not useful merely because it is polished. It must help the reader make a judgment they could not make before reading.
 
+### Original-source rule
+
+Formal articles must be checked against the original source, not only against
+AIVC-Notes, media summaries, or prior drafts.
+
+- For a web source: save a raw HTML snapshot under `AIVC-Publish/papers/originals/`, record URL, fetch date, and SHA256, and maintain a `.source.md` note with exact passages/tables used.
+- For a PDF source: keep the PDF, record SHA256, and save rendered pages for the exact figures/tables used under the article's `content/素材/**/originals/` directory.
+- When the source contains a key figure or table, include the original figure/page in the article and label it as the original; generated charts must be labeled as repro/visualization.
+- Every core number or claim must cite a source level: original source, official summary, paper text, AIVC-Notes block, or run lock.
+- If original-source verification is missing, keep status `partial-real`; do not use `source-check`.
+- The article's evidence section must include the source URL or local snapshot path, plus checksum/page references where applicable.
+
 Workflow:
 
 1. Select a topic from `AIVC-Publish/content/选题清单.md` and fill the article card. If practice or evidence chain is missing, do not write.
@@ -171,6 +183,8 @@ Publishing content must not create new K/P IDs or metric claims; it may referenc
 - No copying metrics from lock files into notes as "the value" — reference the run ID.
 - No article without theme, purpose, practice anchor, and evidence chain.
 - No navigation page or AI-generated structure diagram counted as a formal article.
+- No `source-check` status without original-source verification and a saved source snapshot.
+- No key figure replaced by a generated chart without labeling the generated chart as repro/visualization.
 - No `full-real` status for source verification until the original source is checked; use `source-check` or `partial-real`.
 - No deleting IDs; deprecate with tombstone.
 - No raw data, virtualenvs, or large binaries in git.

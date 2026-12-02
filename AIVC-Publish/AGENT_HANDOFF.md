@@ -38,12 +38,12 @@ python pipeline/build_xhs_console.py
 
 ## 文章主线规范
 
-这组内容是系列文章，不是资料堆砌。每篇文章必须同时具备四项，缺任一就不动笔：
+这组内容是系列文章，不是资料堆砌。每篇文章必须同时具备四项，缺任一就不动笔。正式 `source-check` 文章还必须复核原文、保存原文快照，并在关键处使用原文图/表页：
 
 1. **主题**：只讲清一个核心判断；不把「领域综述」当主题。
 2. **目的**：读者读完应改变一个判断，或能做一件事；不写泛泛「了解 X」。
 3. **实践**：至少有一项真实动作，类型可以是 Mini-AIVC run、论文原文核查、真实数据图复现、代码实验或人工看图复核；没有实践就先不做文章。
-4. **证据链**：每个核心判断都要挂来源层级和产物路径：`AIVC-Notes` 的 `K-*` / `P-*`、Mini-AIVC 的 `R-*` run、`papers/` 原文、`content/素材/**/repro_transcript.txt`、`make_figs.py`。
+4. **证据链**：每个核心判断都要挂来源层级和产物路径：`AIVC-Notes` 的 `K-*` / `P-*`、Mini-AIVC 的 `R-*` run、`papers/originals/` 原文快照、`content/素材/**/originals/` 原图页、`repro_transcript.txt`、`make_figs.py`。原文快照必须记录 URL / PDF 路径、抓取日期、SHA256 与关键段落；关键图必须使用原文图并标注来源，程序图必须标为 repro/visualization。
 
 模板已把这些字段放在 `_TEMPLATE-真实试用.md` 和 `_TEMPLATE-小红书-正文.md` 的文章卡 / META 区。写稿前先填文章卡，写完后检查正文是否真的围绕主题和目的服务。
 
