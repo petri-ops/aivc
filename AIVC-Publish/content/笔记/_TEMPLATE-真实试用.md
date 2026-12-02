@@ -5,11 +5,11 @@ tags: ["AIVC", "主题标签"]
 cover: "content/素材/<分类>/00X-<topic>/fig1.png"
 date: "2026-12-01"
 status: "source-check"
-note: "状态可用：navigation / source-check / code-practice / partial-real；navigation 不算正式文章，partial-real 表示证据链不完整"
+note: "状态可用：navigation / source-check / code-practice / partial-real；navigation 不算正式文章，partial-real 表示来源尚未完整核对"
 theme: "一句话主题：这篇只允许讲清一个核心判断"
 purpose: "读者目的：读完能获得什么判断 / 能做什么 / 能避开什么误读"
 practice: "实践锚点：run_id、资料核查、图表复现、代码实验、人工复核中至少一项"
-evidence: "证据链：每个核心判断对应的来源层级与产物路径"
+source: "来源：官方页面 / 论文原文 / 公开资料，写读者能核对的名称与链接"
 ---
 
 <!-- META
@@ -30,7 +30,7 @@ evidence: "证据链：每个核心判断对应的来源层级与产物路径"
 | 主题 | 这篇只讲清楚什么 |
 | 目的 | 读者读完后能获得什么判断或行动 |
 | 实践 | 本篇真实做了哪件事，锚点是什么 |
-| 证据 | 核心判断来自哪里，产物放在哪里 |
+| 来源 | 官方页面 / 论文原文 / 公开资料，写读者能核对的名称与链接 |
 | 边界 | 这篇不声称什么，未覆盖什么 |
 
 ## 1 功能定位与适用范围

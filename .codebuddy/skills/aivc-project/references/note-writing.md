@@ -49,13 +49,13 @@ Rules:
 ### XHS content (AIVC-Publish)
 
 - Articles are the main work line, but each article must be practice-grounded.
-- Before drafting, complete the article card: 主题 / 目的 / 实践 / 证据链.
-- 主题 = one core judgment; 目的 = reader's changed judgment or action; 实践 = real action with anchor; 证据链 = source level + artifact path.
+- Before drafting, complete the article card: 主题 / 目的 / 实践 / 来源.
+- 主题 = one core judgment; 目的 = reader's changed judgment or action; 实践 = real action with anchor; 来源 = reader-checkable official page / paper / public source. Internal verification paths do not appear in the article.
 - Classify the article tier before writing:
   - `navigation` / A: map or internal structure; not a formal article; never present as evidence.
   - `source-check` / B: verification against an official summary or paper section; formal article.
   - `code-practice` / C: real run, lock file, or code/data experiment; preferred formal article.
-  - `partial-real`: evidence chain incomplete; do not present as full-real.
+  - `partial-real`: original source not fully checked; do not present as full-real.
 - AI summaries, generated diagrams, and template aesthetics are not practice. They can support an article, but cannot be its reason for existence.
 - Select topics from `content/选题清单.md`; each draft must list source notes/papers/evidence.
 - For `source-check`, verify against the original source and save a snapshot:

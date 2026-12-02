@@ -5,12 +5,12 @@ tags: ["AIVC", "VCC", "零样本", "评测"]
 cover: "content/素材/research/004-zero-shot-audit/fig1_target_coverage.png"
 date: "2026-12-01"
 status: "source-check"
-role: "evidence-check"
-note: "已复核 Arc Institute 官方总结原文快照；本篇核查「零样本」的定义边界，未做二次实验"
+role: "result-interpretation"
+note: "数据来自 Arc Institute VCC 2026 官方总结；本篇解读「零样本」的定义边界"
 theme: "VCC 2026 的零样本是跨细胞系，不是未见靶点"
 purpose: "读者读完后能解释零样本水分在哪里"
 practice: "复核官方原文快照，并用官方公布的靶点覆盖和相似度数值重画两张核查图"
-evidence: "Arc Institute VCC 2026 官方总结"
+source: "Arc Institute, Virtual Cell Challenge 2026: Winners and Wrap-Up, 2026-11-20, https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up"
 ---
 
 # 004｜VCC 2026 零样本核查：靶点在别的细胞系里都测过
@@ -24,14 +24,15 @@ VCC 2026 反复强调一个设定：零样本跨细胞系，测试细胞系不�
 | 主题 | VCC 2026 的零样本是跨细胞系，不是未见靶点 |
 | 目的 | 读者读完后能解释零样本水分在哪里 |
 | 实践 | 复核 Arc Institute 原文快照，并用官方数值重画两张核查图 |
-| 证据 | Arc Institute VCC 2026 官方总结 |
+| 来源 | Arc Institute, *Virtual Cell Challenge 2026: Winners and Wrap-Up*（2026-11-20） |
 | 边界 | 已核对官方页面原文；未独立核对 Replogle / X-Atlas 原始矩阵，未重新评测模型 |
 
 ## 1 功能定位与适用范围
 
 - 适用：理解 VCC 2026 的难度边界，判断一个「零样本」结果到底证明了什么。
 - 不适用：否定赛事价值。零样本跨细胞系本身仍难，只是难的地方和直觉不同。
-- 口径：数据来自 Arc Institute 官方总结；不同来源口径冲突时，以官方原文为准。
+- 来源：Arc Institute, *Virtual Cell Challenge 2026: Winners and Wrap-Up*，2026-11-20。
+  https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up
 
 ## 2 关键属性
 

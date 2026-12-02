@@ -1,19 +1,19 @@
 ---
-title: "VCC 2026 结果拆解：冠军分数与混合管线的证据"
+title: "VCC 2026 结果解读：冠军分数与混合管线"
 category: "真实试用"
 tags: ["AIVC", "VCC", "评测", "虚拟细胞"]
 cover: "content/素材/research/001-vcc-baseline/fig1_six_metrics.png"
 date: "2026-12-01"
 status: "source-check"
-role: "evidence-check"
+role: "result-interpretation"
 note: "数据来自 Arc Institute VCC 2026 官方总结；图表按公布数值绘制"
 theme: "冠军分 0.4399 是相对参照系，不是准确率"
 purpose: "读者读完后能解释 VCC 分数和混合管线为什么重要"
 practice: "复核官方原文与关键图，并用官方数值表重画六指标和相似度图"
-evidence: "Arc Institute VCC 2026 官方总结"
+source: "Arc Institute, Virtual Cell Challenge 2026: Winners and Wrap-Up, 2026-11-20, https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up"
 ---
 
-# 001｜VCC 2026 结果拆解：冠军分数与混合管线的证据
+# 001｜VCC 2026 结果解读：冠军分数与混合管线
 
 这篇拆解 VCC 2026（Virtual Cell Challenge，虚拟细胞挑战赛）的官方结果：分数怎么算、谁在赢、模型与实测差多远。所有数字来自 Arc Institute 官方总结原文，属一手来源。
 
@@ -24,8 +24,8 @@ evidence: "Arc Institute VCC 2026 官方总结"
 | 主题 | 冠军分 0.4399 是相对参照系，不是准确率 |
 | 目的 | 读者读完后能解释 VCC 分数和混合管线为什么重要 |
 | 实践 | 用 Arc Institute 官方公布的数值重画六指标和相似度图，并引用官方方法图 |
-| 证据 | Arc Institute VCC 2026 官方总结 |
-| 边界 | 拆解官方结果，不把图表解读成独立评测 |
+| 来源 | Arc Institute, *Virtual Cell Challenge 2026: Winners and Wrap-Up*（2026-11-20） |
+| 边界 | 解读官方结果，不把图表解读成独立评测 |
 
 ## 1 功能定位与适用范围
 
@@ -33,7 +33,8 @@ VCC 是围绕扰动响应预测的公开评测。2026 年这一届的任务是�
 
 - 适用：判断当前 AIVC（AI Virtual Cell，AI 虚拟细胞）在扰动预测上的真实水平，理解竞赛分数的参照系。
 - 不适用：直接作为模型选型依据。前三名中只有部分方法公开了实现，公开数据也不完整。
-- 口径：数据来自 Arc Institute 官方总结；不同来源口径冲突时，以官方原文为准。
+- 来源：Arc Institute, *Virtual Cell Challenge 2026: Winners and Wrap-Up*，2026-11-20。
+  https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up
 
 ## 2 关键属性
 
@@ -44,7 +45,7 @@ VCC 是围绕扰动响应预测的公开评测。2026 年这一届的任务是�
 | 指标 | PDS、MSE、NMAE、FIDELITY、REACH、JACCARD 共 6 项 | cell-eval2 |
 | 参照系 | 0 = 细胞背景均值，1 = 真实数据 5 次随机半分割的均值 | 官方总结 |
 | 冠军总分 | 0.4399（覆盖背景均值到一次独立重复实验之间 44% 的距离） | 官方总结 |
-| 数据来源层级 | 一手（官方网页全文），非媒体解读 | 官方总结 |
+| 来源 | Arc Institute 官方总结 | 原文链接见上 |
 
 ## 3 成分拆解
 
@@ -67,8 +68,6 @@ VCC 是围绕扰动响应预测的公开评测。2026 年这一届的任务是�
 > 来源：Arc Institute VCC 2026 官方总结。
 
 ![六指标拆解](../../素材/research/001-vcc-baseline/fig1_six_metrics.png)
-
-> 程序化复现图：按官方公布数值绘制，未插值。
 
 ## 4 关键观察
 

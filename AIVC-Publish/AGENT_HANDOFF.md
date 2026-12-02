@@ -50,14 +50,14 @@ python pipeline/build_xhs_console.py
 ## 成功标准
 
 1. `check_env.py` 输出 `FAIL=0`（WARN 不阻塞）
-2. 每篇文章卡四字段齐全：主题 / 目的 / 实践 / 证据链
+2. 每篇文章卡四字段齐全：主题 / 目的 / 实践 / 来源
 3. `build_lab_site.py` 生成 `output/aivc-site/index.html` + `style.css`，无异常
 4. 每篇笔记的 `gate_lint.py` 判 `ERROR=0`
 5. 出图后卡片数按篇计 5 张；发布台 records 与完成篇数一致
 
 ## 写新文章的路径
 
-1. 从 `content/选题清单.md` 选一条；先写出主题、目的、实践锚点、证据链四项
+1. 从 `content/选题清单.md` 选一条；先写出主题、目的、实践锚点、来源四项
 2. 在 `content/笔记/<分类>/` 建 `00X-AIVC真实试用-<topic>.md` 与 `00X-AIVC小红书-<topic>-正文.md`
 3. 素材放 `content/素材/<分类>/00X-<topic>/`（自带数据 + `make_figs.py` + `repro_transcript.txt`）
 4. 跑 `gate_lint.py` 两篇 → `check_figs.py` → `build_lab_site.py`
