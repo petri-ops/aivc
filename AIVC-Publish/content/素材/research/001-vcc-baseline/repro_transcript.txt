@@ -1,0 +1,30 @@
+001 vcc-baseline · 素材复现记录
+================================
+
+数据来源（一手）
+  Arc Institute, Virtual Cell Challenge 2026: Winners and Wrap-Up
+  https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up  (2026-11-20)
+  本地核对：AIVC-Publish/notes/虚拟细胞学习笔记.md 第七节
+
+使用的公布数值
+  前三名六指标拆解：
+    BioInsight  0.8313 0.6842 0.4399 0.1908 0.4288  0.0642
+    FlowState   0.8363 0.3632 0.3286 0.1695 0.3128 -0.0018
+    X-team      0.7346 0.4681 0.3038 0.0659 0.3186  0.0667
+  跨细胞系余弦相似度：模型预测 0.77-0.89；实测 0.55；同系重复 0.91-0.95
+  DEG 调用数量：实测中位 22-44；X-team 122-136；BioInsight 约 500；其余前十 340-4200
+  以上均为官方公布的区间或点估计，未做插值或平滑。
+
+出图命令（任意 cwd 可运行，脚本使用 __file__ 自引用）
+  python make_figs.py
+    -> fig1_six_metrics.png
+    -> fig2_similarity_gap.png
+    -> fig3_deg_overcall.png
+
+程序化自检
+  python "$HOME\.workbuddy\skills\bioSkills-figure-quality\check_figs.py" make_figs.py
+  TOTAL FAILS = 0   (2026-12-01)
+
+未覆盖（诚实标注）
+  未运行 cell-eval2 重算六项指标，未重跑赛事提交。
+  本目录图片是官方数值的可视化，不是独立评测结果。

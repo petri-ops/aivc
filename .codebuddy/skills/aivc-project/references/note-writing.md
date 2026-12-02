@@ -1,0 +1,65 @@
+# Writing notes
+
+## Two block types
+
+### Knowledge block (`K-*`)
+
+Answers "what is true". Template: `AIVC-Notes/templates/knowledge.md`.
+
+Required front matter: `id`, `title`, `domain`, `status`, `created`, `updated`, `version`, `linked_practice`.
+
+Body sections: 概念 / 与 AIVC 的关系 / 修正历史 / 关联实践.
+
+Rules:
+
+- One concept per block. If a block grows beyond one idea, split it and allocate a new ID.
+- Biology, model design, and algorithm principles are separate domains; do not mix them.
+- Revision increments `version` and appends to 修正历史. Never erase the previous understanding.
+
+### Practice record (`P-*`)
+
+Answers "what I did and what it means". Template: `AIVC-Notes/templates/practice.md`.
+
+Required front matter: `id`, `title`, `stage`, `date`, `run_id`, `validates`, `status`.
+
+Body sections: 假设 / 执行 / 结果 / 解析 / 失败模式 / 对知识块的反馈 / 复现.
+
+Rules:
+
+- `run_id` is mandatory; a practice record without a run is a plan, not a record. Set `status: planned` and omit `run_id` only for planned blocks.
+- Results reference the lock file by run ID. Show a small table only as a labeled snapshot.
+- 失败模式 is mandatory, even when everything worked.
+- 对知识块的反馈 must state whether any `K-*` block needs a version bump.
+
+## Index and timeline
+
+- `index.md` is generated/updated by `new_block.py`; never hand-edit the ID rows.
+- `timeline.md` is chronological and includes every creation, revision, and deprecation.
+- Before publishing, verify: every ID has a file, every file has an ID, every `P-*` with `status: done` has a valid `run_id`.
+
+## Publishing
+
+### MkDocs (AIVC-Notes)
+
+- `mkdocs.yml` uses the `material` theme; `docs_dir: content`.
+- All links must be relative to `content/`. Never use absolute Windows paths.
+- Images live in `content/assets/` and must be compressed before commit.
+- `mkdocs build --strict` must pass. Fix broken links rather than disabling strict mode.
+
+### XHS content (AIVC-Publish)
+
+- Articles are the main work line, but each article must be practice-grounded.
+- Before drafting, complete the article card: 主题 / 目的 / 实践 / 证据链.
+- 主题 = one core judgment; 目的 = reader's changed judgment or action; 实践 = real action with anchor; 证据链 = source level + artifact path.
+- Select topics from `content/选题清单.md`; each draft must list source notes/papers/evidence.
+- `content/笔记/` holds both long-form trial notes and XHS正文 drafts.
+- `output/` is generated only; rebuild via `pipeline/build_lab_site.py` and `pipeline/build_xhs_console.py`.
+- Run `pipeline/check_env.py` before builds; `FAIL` must be zero.
+- Do not create K/P IDs or metric claims in XHS drafts; reference existing IDs and runs.
+- Final posting is manual; no API calls, login automation, or scraping.
+
+## Voice and language
+
+- Write in Simplified Chinese; keep technical terms in English where standard (e.g. `tokenization`, `deviation log`).
+- Prefer tables for comparisons and numbered lists for procedures.
+- State negative results explicitly; the project values "baseline not beaten" as a finding.

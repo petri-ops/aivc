@@ -1,0 +1,35 @@
+{
+  "run_id": "R-L0-001-20261201T122803",
+  "stage": "l0",
+  "created_at": "2026-12-01T12:28:03.912598+00:00",
+  "command": "python scripts/run_stage.py --stage l0 --config configs/l0_representation.yaml",
+  "python": "3.14.0",
+  "git": {
+    "commit": "da547cf5b9b57ec33ae9f9f17c8f161404049b33",
+    "dirty": true
+  },
+  "config": {
+    "path": "configs/l0_representation.yaml",
+    "sha256": "1275744b7f7eda9a4676ceb63822179a683d672212b3067e3547a9808f24e399",
+    "resolved_sha256": "576a23f5ac2eecbaa7dbfe66f09c77009ccad755b5fb33aa90d2c0c5fc9260b1"
+  },
+  "data": [],
+  "seed": 42,
+  "metrics": {
+    "majority_accuracy": 0.3333333333333333,
+    "majority_macro_f1": 0.16666666666666666,
+    "pca_accuracy": 1.0,
+    "pca_macro_f1": 1.0,
+    "pca_ari": 1.0,
+    "pca_nmi": 1.0
+  },
+  "artifacts": [
+    "report_card.json",
+    "report.md",
+    "config.frozen.yaml",
+    "environment.freeze.txt",
+    "reproduce.lock.json"
+  ],
+  "practice_id": null,
+  "extra": {}
+}

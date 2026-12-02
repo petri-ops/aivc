@@ -1,0 +1,6 @@
+stage: l4
+status: planned
+model:
+  name: ensemble
+  n_members: 3
+output_dir: out/l4

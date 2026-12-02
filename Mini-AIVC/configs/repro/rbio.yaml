@@ -1,0 +1,32 @@
+# rBio (optional): original vs scaled reproduction settings.
+# Reference: Istrate et al., bioRxiv 2025.08.18.670981.
+paper: rBio
+stage: l4
+citation: "Istrate et al., bioRxiv 10.1101/2025.08.18.670981"
+official_code: "https://github.com/czi-ai/rbio"
+
+original:
+  base_model: "Qwen2.5-3B"
+  rl: "GRPO"
+  verifier: "virtual cell model (e.g., TranscriptFormer)"
+  objective: "RL from experimental model feedback / prior knowledge"
+  benchmark: "PerturbQA"
+
+scaled:
+  base_model: "small policy/MLP"
+  rl: "simplified GRPO/REINFORCE"
+  verifier: "small proxy verifier"
+  benchmark: "small perturbation subset"
+
+fidelity:
+  rl_soft_verifier: faithful
+  grpo: approximated
+  llm_base: scaled
+  verifier: approximated
+  benchmark: scaled
+
+deviations:
+  - "3B -> small policy: compute"
+  - "GRPO simplified: complexity"
+  - "verifier reduced: compute"
+  - "benchmark subset: compute"

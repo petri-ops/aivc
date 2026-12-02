@@ -1,0 +1,34 @@
+# CPA: original vs scaled reproduction settings.
+# Reference: Lotfollahi et al., Molecular Systems Biology 19, e11517 (2023).
+paper: CPA
+stage: l1-l2
+citation: "Lotfollahi et al., Mol Syst Biol 19:e11517 (2023)"
+official_code: "https://github.com/theislab/cpa"
+
+original:
+  latent: "larger"
+  encoder_decoder: "multi-layer"
+  genes: "whole transcriptome"
+  data: "SCI-Plex and other high-throughput screens"
+  objective: "reconstruction + perturbation disentanglement"
+
+scaled:
+  latent: 32
+  encoder_decoder: "2-3 layer MLP"
+  genes: 2000
+  data: "Norman/SCI-Plex subset"
+  params: "<1M"
+
+fidelity:
+  basal_encoder: faithful
+  perturbation_embedding: faithful
+  compositional_latent: faithful
+  decoder: faithful
+  adversarial_disentanglement: approximated
+  data_scale: scaled
+
+deviations:
+  - "latent reduced: compute"
+  - "whole transcriptome -> 2k HVG: speed"
+  - "adversarial term simplified: complexity"
+  - "data subset: compute"

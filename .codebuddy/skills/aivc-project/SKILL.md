@@ -1,0 +1,173 @@
+---
+name: aivc-project
+description: This skill should be used when working in the AIVC workspace (Mini-AIVC, AIVC-Notes and AIVC-Publish) — for adding knowledge blocks, practice records, runs, reproductions, data preparation, publishing content, or any change that must preserve the project's numbering, engineering, and reproducibility rules. Use when asked to create/继续/扩展 AIVC 笔记、实践记录、复现实验、复现包、数据管线、发布内容、或维护该三项目结构的任何操作.
+---
+
+# AIVC Project
+
+## Purpose
+
+The AIVC workspace is a long-term, continuously updated record of **learning, reproducible practice, and publishing** around AI Virtual Cell. It is deliberately split into three projects so that engineering, knowledge, and content evolution do not contaminate each other. This skill fixes the conventions that make that possible.
+
+All work must obey: **every claim in notes is traceable to an immutable run; every run is reproducible by a stranger with one command; every published item is assembled from notes and evidence, not invented.** Work is organized as independent numbered blocks, not as a global pipeline; there is no required execution order across stages.
+
+## The three projects
+
+| Project | Role | Contains | Never contains |
+|---|---|---|---|
+| `Mini-AIVC/` | Engineering / practice execution | Code, configs, tests, data scripts, CI, machine reports, lock files | Long-form learning notes, publishing config |
+| `AIVC-Notes/` | Knowledge / notes / MkDocs publishing | Numbered knowledge blocks, practice records, index, timeline, MkDocs config | Executable model code, raw data, `.venv` |
+| `AIVC-Publish/` | Content publishing pipeline | Topics, XHS drafts, notes, papers, build scripts, generated sites/cards | Numbering rules, reproduction lock files, model code |
+
+Main interface: `Mini-AIVC/out/<run_id>/reproduce.lock.json`. Notes reference runs by ID; they never copy metric numbers as authoritative values. Publishing consumes notes and evidence but does not own K/P/R rules.
+
+See `references/layout.md` for the full directory tree and responsibility boundaries.
+
+## ID scheme (only three prefixes)
+
+| Prefix | Meaning | Example | Mutability |
+|---|---|---|---|
+| `K-` | Knowledge block | `K-BIO-001-cell-state.md` | Versioned and revisable (v1 → v2) |
+| `P-` | Practice record | `P-L1-002-datlinger-real-data.md` | Append-only; one attempt = one ID |
+| `R-` | Run instance | `R-L1-003-20261201T114008` | Immutable; frozen by lock file |
+
+Rules:
+
+- IDs are never deleted. Deprecated blocks keep a tombstone with the reason.
+- `K-` domains: `BIO` (biology background), `MOD` (AI model design), `ALG` (algorithm principles).
+- `P-` IDs are grouped by stage: `L0`–`L4`.
+- `R-` IDs embed stage, per-stage sequence, and UTC timestamp.
+- Cross-links use IDs, not prose ("见 `K-BIO-002`", not "见那篇讲扰动的那篇").
+- `AIVC-Publish` does not allocate K/P/R IDs; it references notes and evidence by their IDs.
+
+See `references/numbering.md` for allocation, naming, and link rules.
+
+## Reproduction contract
+
+A run is not complete until it has a lock file. Every runner must write:
+
+```
+Mini-AIVC/out/<run_id>/
+├── report_card.json          # metrics from write_report_card
+├── report.md                 # machine-readable summary
+├── reproduce.lock.json       # frozen identity of the run
+├── config.frozen.yaml        # fully resolved config actually used
+└── environment.freeze.txt    # pip freeze snapshot
+```
+
+`reproduce.lock.json` must capture: run_id, command, git commit + dirty flag, resolved config hash, data file MD5/SHA256, seed, metrics, and artifact list.
+
+Reproduction is one command:
+
+```bash
+python scripts/reproduce.py <run_id>
+```
+
+It verifies git/data state, then re-executes the frozen config. Never "fix" a lock file manually — create a new run.
+
+See `references/reproduction.md` and `AIVC-Notes/templates/reproduce.lock.template.json`.
+
+## Data policy
+
+**Retain all data-processing code verbatim; externalize all data bytes.**
+
+- Tracked in git: `dataset/*.py`, `configs/repro/*.yaml`, `data/manifest.json`, checksums.
+- Not tracked: `data/raw/`, `data/processed/`, `*.h5ad`, `*.npz`, `.venv/`.
+- `out/R-*/` lock evidence is tracked because it is small and is the proof of practice; other run artifacts are ignored.
+- Every external dataset needs: source URL, MD5, byte size, license, and a deterministic subset builder.
+- Download uses parallel HTTP Range with resume and MD5 verification (already implemented in `dataset/download.py`).
+- `AIVC-Publish/papers/` and its survey/note sources are content sources for publishing, not engineering datasets.
+
+See `references/data-policy.md`.
+
+## Note writing
+
+- Knowledge blocks answer **"what is true"**; practice records answer **"what I did and what it means"**.
+- Practice records must contain: hypothesis, `run_id` reference, results *by reference* (not copied numbers), analysis, failure modes, and feedback to knowledge blocks.
+- Knowledge blocks must contain: status (`draft`/`revised`/`stable`), creation/update dates, version, revision history, and linked practice records.
+- `index.md` is the only entry point; `timeline.md` is the chronological view. Both are managed with `AIVC-Notes/scripts/new_block.py`.
+- Publishing is `mkdocs build` from `AIVC-Notes/`. Notes must stay MkDocs-compatible (relative links, no absolute local paths).
+
+Templates live only in `AIVC-Notes/templates/` and must be used when creating new blocks.
+
+See `references/note-writing.md`, `AIVC-Notes/templates/knowledge.md`, `AIVC-Notes/templates/practice.md`.
+
+## Publishing workflow
+
+`AIVC-Publish/` is a self-contained content-production project. Articles are the main work line, but an article is not allowed unless it is grounded in practice. It consumes evidence and notes but follows its own editorial workflow documented in `AIVC-Publish/AGENT_HANDOFF.md`.
+
+Every article must first complete a four-field article card:
+
+- **主题**: one core judgment; not a general "field overview".
+- **目的**: what judgment the reader should change, or what the reader should be able to do.
+- **实践**: one real action anchoring the article — a Mini-AIVC run, source verification, figure reproduction, code experiment, or documented human review.
+- **证据链**: source level and artifact path for each core judgment — `K-*` / `P-*`, `R-*`, `papers/` original text, `repro_transcript.txt`, `make_figs.py`.
+
+Workflow:
+
+1. Select a topic from `AIVC-Publish/content/选题清单.md` and fill the article card. If practice or evidence chain is missing, do not write.
+2. Write drafts under `AIVC-Publish/content/笔记/` from `_TEMPLATE-真实试用.md` and `_TEMPLATE-小红书-正文.md`.
+3. Keep facts traceable to notes/papers/evidence; no invented data or metric claims.
+4. Run `pipeline/check_env.py` before any build.
+5. Build sites/consoles with `pipeline/build_lab_site.py` and `pipeline/build_xhs_console.py`.
+6. Treat `AIVC-Publish/output/` as disposable; never put source files there.
+7. Publishing itself is manual on the official platform; no API, login automation, or scraping.
+
+Publishing content must not create new K/P IDs or metric claims; it may reference them.
+
+## Workflows
+
+### Adding a knowledge block
+
+1. In `AIVC-Notes`, choose domain and next ID via `python scripts/new_block.py K BIO "cell state"`.
+2. Fill `templates/knowledge.md`; set status and links.
+3. Register in `content/index.md`.
+4. Add a timeline entry with today's date.
+
+### Adding a practice record
+
+1. Execute the experiment in `Mini-AIVC`; confirm a lock file was produced.
+2. In `AIVC-Notes`, create ID via `python scripts/new_block.py P L1 "datlinger real data"`.
+3. Fill `templates/practice.md`; reference the `run_id` and knowledge IDs.
+4. Register in `content/index.md` and `content/timeline.md`.
+5. If results contradict a knowledge block, bump that block's version and record why.
+
+### Reproducing an old result
+
+1. `python scripts/reproduce.py <run_id>` in `Mini-AIVC`.
+2. If data checksum fails, re-download with `scripts/download_data.py` (never bypass MD5).
+3. Compare metrics to the lock file; any difference is a new run, not a correction.
+
+### Publishing a topic
+
+1. Pick a topic in `AIVC-Publish/content/选题清单.md`.
+2. Verify each source claim against `AIVC-Notes`, `Mini-AIVC/out/R-*/`, `AIVC-Publish/notes/`, or `AIVC-Publish/papers/`.
+3. Follow `AIVC-Publish/AGENT_HANDOFF.md`; never invent data or metrics.
+
+## Non-negotiable rules
+
+- No invented model names. Model names must correspond to cited papers.
+- No test-set tuning. Fixed split, fixed seed, fixed metrics.
+- No copying metrics from lock files into notes as "the value" — reference the run ID.
+- No article without theme, purpose, practice anchor, and evidence chain.
+- No deleting IDs; deprecate with tombstone.
+- No raw data, virtualenvs, or large binaries in git.
+- No running model code from `AIVC-Notes` or `AIVC-Publish`; execution belongs to `Mini-AIVC`.
+- No new K/P IDs from `AIVC-Publish`; publishing references existing notes and evidence.
+- No generated `AIVC-Publish/output/` source files; it is rebuildable output only.
+
+## Resources
+
+- `references/layout.md` — full directory tree, ownership, data flow.
+- `references/numbering.md` — ID allocation, naming, cross-linking.
+- `references/reproduction.md` — lock file spec, reproduce script behavior.
+- `references/data-policy.md` — what is tracked, what is external, checksums.
+- `references/note-writing.md` — block anatomy, index/timeline, publishing.
+
+Templates and the ID allocator are owned by `AIVC-Notes` (the open-source
+project), not duplicated here:
+
+- `AIVC-Notes/templates/knowledge.md`
+- `AIVC-Notes/templates/practice.md`
+- `AIVC-Notes/templates/reproduce.lock.template.json`
+- `AIVC-Notes/scripts/new_block.py`

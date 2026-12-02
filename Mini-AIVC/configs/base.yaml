@@ -1,0 +1,26 @@
+# Base configuration for all stages.
+# Stage configs override these values.
+seed: 42
+device: cpu
+
+data:
+  dataset: synthetic
+  n_cells: 240
+  n_genes: 120
+  n_cell_types: 4
+  n_perturbations: 6
+  n_batches: 2
+  control_frac: 0.3
+  test_size: 0.25
+  n_hvg: 80
+
+model:
+  name: pca
+  n_components: 20
+
+train:
+  batch_size: 32
+  epochs: 10
+  lr: 0.001
+
+output_dir: out/l0

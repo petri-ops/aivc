@@ -1,0 +1,33 @@
+004 zero-shot-audit · 素材复现记录
+===================================
+
+数据来源（一手转述，官方总结口径）
+  AIVC-Publish/notes/虚拟细胞学习笔记.md 第七节
+  原始来源：Arc Institute, Virtual Cell Challenge 2026: Winners and Wrap-Up
+  https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up
+
+使用的公布数值
+  测试面板 300 个敲低靶点，其中 129 个与验证面板共享，171 个是新的
+  「零样本」含金量：
+    277 个在 Replogle K562 全基因组筛选中有数据
+    298 个在 X-Atlas/Orion（HCT116/HEK293T）中有数据
+    21 个在 U-87MG kinome 筛选中被靶向
+  跨细胞系余弦相似度：模型预测 0.77-0.89；实测 0.55；同系重复 0.91-0.95
+  细胞系特异成分斜率：模型 0.02-0.13；重复实验 1.02
+  171 个未在验证面板出现的靶点，per-target PDS 平均下降 0.025
+  以上均为官方公布的区间或点估计，未做插值或平滑。
+
+出图命令（任意 cwd 可运行，脚本使用 __file__ 自引用）
+  python make_figs.py
+    -> fig1_target_coverage.png
+    -> fig2_zero_shot_gap.png
+
+程序化自检
+  python "$HOME\.workbuddy\skills\bioSkills-figure-quality\check_figs.py" make_figs.py
+  TOTAL FAILS = 0   (2026-12-01)
+  人工看图复核：双面板标签完整，1.02 与 0.02-0.13 均未被裁切。
+
+未覆盖（诚实标注）
+  未重跑赛事提交，未独立核对 Replogle / X-Atlas 原始筛选矩阵。
+  靶点覆盖数字来自官方总结原文，是「靶点在别的数据集里测过」，
+  不等于「在目标细胞系里测过」，本篇按官方口径区分这两件事。

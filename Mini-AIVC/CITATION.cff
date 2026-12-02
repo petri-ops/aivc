@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use Mini-AIVC in teaching or research, please cite this repository."
+title: "Mini-AIVC"
+abstract: "A tiny, reproducible, from-scratch AI Virtual Cell (AIVC) project for teaching and practice."
+authors:
+  - family-names: "Mini-AIVC contributors"
+version: 0.0.2
+date-released: "2026-12-01"
+license: Apache-2.0
+repository-code: "https://github.com/your-org/mini-aivc"

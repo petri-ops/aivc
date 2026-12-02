@@ -1,0 +1,34 @@
+site_name: AIVC Notes
+site_description: 虚拟细胞学习与实践记录
+site_author: AIVC contributor
+docs_dir: content
+site_dir: site
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - content.code.copy
+
+nav:
+  - 首页: index.md
+  - 综述: overview.md
+  - 学习素材:
+      - 生物学: knowledge/bio/index.md
+      - 模型设计: knowledge/model/index.md
+      - 算法原理: knowledge/algo/index.md
+  - 实践记录:
+      - L0: practice/L0/index.md
+      - L1: practice/L1/index.md
+      - L2: practice/L2/index.md
+      - L3: practice/L3/index.md
+      - L4: practice/L4/index.md
+  - 时间线: timeline.md
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true

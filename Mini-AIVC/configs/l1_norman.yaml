@@ -1,0 +1,11 @@
+stage: l1
+status: active
+data:
+  dataset: norman
+  processed_dir: data/processed/norman
+  test_size: 0.25
+eval:
+  deg_k: 20
+model:
+  name: baselines
+output_dir: out/l1_norman

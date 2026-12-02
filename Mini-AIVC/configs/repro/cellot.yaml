@@ -1,0 +1,32 @@
+# CellOT: original vs scaled reproduction settings.
+# Reference: Bunne et al., Nature Methods 20, 1759-1768 (2023).
+paper: CellOT
+stage: l2
+citation: "Bunne et al., Nat Methods 20:1759-1768 (2023)"
+official_code: "https://github.com/bunne-lab/cellot"
+
+original:
+  map: "neural optimal transport (ICNN)"
+  genes: "whole transcriptome"
+  data: "scRNA-seq / high-content imaging perturbation data"
+  objective: "OT loss (Wasserstein) + regularization"
+
+scaled:
+  map: "small ICNN"
+  genes: 2000
+  cells: 20000
+  params: "<1M"
+  ot_steps: "reduced"
+
+fidelity:
+  neural_ot: faithful
+  icnn: scaled
+  distribution_mapping: faithful
+  imaging_modality: omitted
+  data_scale: scaled
+
+deviations:
+  - "ICNN reduced: compute"
+  - "whole transcriptome -> 2k HVG: speed"
+  - "imaging omitted: scope"
+  - "OT steps reduced: teaching"

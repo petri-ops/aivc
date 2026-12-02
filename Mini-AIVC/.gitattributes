@@ -1,0 +1,14 @@
+* text=auto eol=lf
+
+*.h5ad binary
+*.h5 binary
+*.npz binary
+*.npy binary
+*.pt binary
+*.pth binary
+*.ckpt binary
+*.safetensors binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary

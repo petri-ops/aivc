@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Environments
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Test / lint caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# Data: never commit raw or processed data
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.h5ad
+*.h5
+*.npz
+*.npy
+
+# Model outputs / checkpoints
+# Keep only immutable run evidence (lock + report), ignore other run artifacts.
+out/*
+!out/R-*/
+out/R-*/*
+!out/R-*/report_card.json
+!out/R-*/report.md
+!out/R-*/reproduce.lock.json
+!out/R-*/config.frozen.yaml
+!out/R-*/environment.freeze.txt
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Notebooks
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
+wandb/
+swanlog/
+runs/

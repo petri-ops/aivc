@@ -1,0 +1,42 @@
+# scGPT: original vs scaled reproduction settings.
+# Reference: Cui et al., Nature Methods 21, 1470-1480 (2024).
+paper: scGPT
+stage: l0
+citation: "Cui et al., Nat Methods 21:1470-1480 (2024)"
+official_code: "https://github.com/bowang-lab/scGPT"
+
+original:
+  layers: 12
+  hidden: 512
+  heads: 8
+  genes: "whole transcriptome"
+  cells: 33000000
+  params: "~50M"
+  objective: "masked gene expression"
+  tokenization: "gene token + value binning"
+
+scaled:
+  layers: 4
+  hidden: 256
+  heads: 4
+  genes: 2000
+  cells: 20000
+  params: "1-3M"
+  epochs: 20
+  objective: "masked gene expression"
+  tokenization: "gene token + value binning"
+
+fidelity:
+  tokenization: faithful
+  objective: faithful
+  encoder: scaled
+  cell_embedding: faithful
+  pretraining_data: scaled
+  multi_omics: omitted
+
+deviations:
+  - "12 -> 4 layers: compute/teaching"
+  - "512 -> 256 hidden: memory/speed"
+  - "33M -> 20k cells: small-scale pretraining/fine-tuning"
+  - "whole transcriptome -> 2k HVG: speed"
+  - "multi-omics omitted: data/scope"

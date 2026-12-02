@@ -1,0 +1,25 @@
+# 本地归档与纯产物：站点与发布台可由源码全量重建
+.archive/
+.workbuddy/
+output/
+AIVC-Publish/output/
+AIVC-Notes/site/
+*.log
+*.err
+
+# 外部 clone（换机需重新获取）
+AIVC-Publish/content/库/
+
+# Python / 编辑器缓存
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+*.egg-info/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# md2card 临时稿
+.*.nometa.md
+*.zip

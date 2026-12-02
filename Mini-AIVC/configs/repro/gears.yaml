@@ -1,0 +1,35 @@
+# GEARS: original vs scaled reproduction settings.
+# Reference: Roohani et al., Nature Biotechnology 42, 927-936 (2024).
+paper: GEARS
+stage: l1
+citation: "Roohani et al., Nat Biotechnol 42:927-936 (2024)"
+official_code: "https://github.com/snap-stanford/GEARS"
+
+original:
+  genes: 5000
+  graph: "GO graph + gene co-expression"
+  gnn_layers: 2
+  data: "Norman 2019 (284 perturbations)"
+  objective: "predict post-perturbation expression/delta"
+
+scaled:
+  genes: 1500
+  graph: "GO subgraph"
+  gnn_layers: 2
+  hidden: 128
+  data: "Norman subset (50-100 perturbations)"
+  params: "<1M"
+
+fidelity:
+  graph: approximated
+  gnn: faithful
+  perturbation_embedding: faithful
+  delta_prediction: faithful
+  combo_generalization: faithful
+  data_scale: scaled
+
+deviations:
+  - "full GO -> subgraph: dependency/speed"
+  - "5k -> 1.5k genes: speed"
+  - "full Norman -> subset: compute"
+  - "fixed hyperparameters: teaching"

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "datasets": {
+    "synthetic": {
+      "version": "1",
+      "status": "available",
+      "generator": "dataset.synthetic.make_synthetic_data",
+      "description": "Small synthetic single-cell perturbation dataset for smoke tests and tutorials.",
+      "license": "CC0-1.0",
+      "redistribute": false,
+      "files": [
+        "synthetic.npz",
+        "synthetic_obs.csv",
+        "synthetic_var.csv",
+        "synthetic_truth.npz"
+      ],
+      "notes": "Generated locally by scripts/download_data.py --dataset synthetic. No human data."
+    },
+    "pbmc3k": {
+      "version": "planned",
+      "status": "planned",
+      "description": "10x Genomics PBMC 3k; integration planned for v0.1.",
+      "license": "see upstream",
+      "url": "https://cf.10xgenomics.com/samples/cell/pbmc3k/pbmc3k_filtered_gene_bc_matrices.tar.gz",
+      "sha256": null,
+      "notes": "Do not redistribute. Verify upstream license and checksum before use."
+    },
+    "norman_2019": {
+      "version": "scPerturb v1.1",
+      "status": "download-ready",
+      "description": "Norman et al. 2019 CRISPRa Perturb-seq; K562, ~111k cells, 284 perturbations.",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/api/records/7278143/files/NormanWeissman2019_filtered.h5ad/content",
+      "md5": "c870e6967d91c017d9da827bab183cd6",
+      "size_bytes": 698680199,
+      "sha256": null,
+      "notes": "Do not redistribute. Use scripts/download_data.py --dataset norman [--prepare]; a pre-downloaded h5ad may be placed in data/raw/."
+    },
+    "datlinger2021": {
+      "version": "scPerturb v1.1",
+      "status": "available",
+      "description": "Datlinger & Bock et al. 2021 CRISPR perturbation screen; mini-friendly ~32MB h5ad.",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/api/records/7278143/files/DatlingerBock2021.h5ad/content",
+      "md5": "5cfbcb4770e9c859a07b2cc44fd12066",
+      "size_bytes": 33600780,
+      "sha256": null,
+      "notes": "Do not redistribute. Use scripts/download_data.py --dataset datlinger2021 --prepare."
+    }
+  }
+}

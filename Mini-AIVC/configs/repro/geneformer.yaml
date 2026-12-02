@@ -1,0 +1,43 @@
+# Geneformer: original vs scaled reproduction settings.
+# Reference: Theodoris et al., Nature 618, 616-624 (2023).
+paper: Geneformer
+stage: l0
+citation: "Theodoris et al., Nature 618:616-624 (2023)"
+official_code: "https://github.com/ctheodoris/Geneformer"
+
+original:
+  layers: 6
+  hidden: 512
+  heads: 16
+  genes: "whole transcriptome"
+  cells: 30000000
+  params: "~10M (V1)"
+  objective: "masked gene modeling (BERT)"
+  tokenization: "rank-value encoding"
+
+scaled:
+  layers: 4
+  hidden: 256
+  heads: 4
+  genes: 2000
+  cells: 20000
+  params: "1-3M"
+  epochs: 20
+  objective: "masked gene modeling (BERT)"
+  tokenization: "rank-value encoding"
+
+fidelity:
+  tokenization: faithful
+  objective: faithful
+  encoder: scaled
+  cell_embedding: faithful
+  in_silico_perturbation: faithful
+  pretraining_data: scaled
+  v2_scale: omitted
+
+deviations:
+  - "6 -> 4 layers: compute/teaching"
+  - "512 -> 256 hidden: memory/speed"
+  - "30M -> 20k cells: small-scale pretraining/fine-tuning"
+  - "whole transcriptome -> 2k HVG: speed"
+  - "V2 scale omitted: scope"

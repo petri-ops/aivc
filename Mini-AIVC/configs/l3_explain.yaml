@@ -1,0 +1,5 @@
+stage: l3
+status: planned
+model:
+  name: prior_masked
+output_dir: out/l3

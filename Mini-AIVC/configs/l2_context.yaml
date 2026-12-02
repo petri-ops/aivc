@@ -1,0 +1,6 @@
+stage: l2
+status: planned
+model:
+  name: context_vae
+  latent_dim: 32
+output_dir: out/l2

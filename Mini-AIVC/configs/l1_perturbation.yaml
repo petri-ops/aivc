@@ -1,0 +1,17 @@
+stage: l1
+status: active
+data:
+  dataset: synthetic
+  n_cells: 240
+  n_genes: 120
+  n_cell_types: 4
+  n_perturbations: 8
+  n_batches: 2
+  control_frac: 0.3
+  test_size: 0.25
+  n_hvg: 80
+eval:
+  deg_k: 10
+model:
+  name: baselines
+output_dir: out/l1

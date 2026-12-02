@@ -1,0 +1,8 @@
+# AIVC 小红书流水线依赖（下界而非精确钉版，避免 Windows 缺 wheel）
+markdown>=3.4.1      # pipeline/build_lab_site.py, pipeline/build_xhs_console.py
+matplotlib>=3.10.3   # content/素材/**/make_figs.py
+
+# 可选出图链路（单独安装）：
+#   git clone https://github.com/haodongcui/md2card.git content/库/md2card
+#   conda install -c conda-forge nodejs -y
+#   pip install playwright pillow && playwright install chromium

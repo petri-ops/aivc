@@ -1,0 +1,29 @@
+000 series-overview · 素材复现记录
+====================================
+
+本篇是系列导航页，两张图均为结构图，不含任何测量数据。
+
+fig1_series_map.png
+  三层框架（CONCEPT / EVIDENCE / PRACTICE）来自工作区既有结构：
+    AIVC-Notes/content/index.md（K-/P- 编号块）
+    .codebuddy/skills/aivc-project/SKILL.md（三项目职责边界）
+  每层挂载的选题编号来自 content/选题清单.md。
+
+fig2_capability_ladder.png
+  L0-L4 五级与当前位置（L1 能用 / L2 攻关 / L3-L4 示范）
+  来自 AIVC-Notes/content/knowledge/model/K-MOD-001-capability-ladder.md
+  与 notes/虚拟细胞学习笔记.md 第二节。
+  横轴是定性阶段，不是测量分数；图上已标注 NOT a measured score。
+
+出图命令（任意 cwd 可运行）
+  python make_figs.py
+    -> fig1_series_map.png
+    -> fig2_capability_ladder.png
+
+程序化自检
+  python "$HOME\.workbuddy\skills\bioSkills-figure-quality\check_figs.py" make_figs.py
+  TOTAL FAILS = 0   (2026-12-01)
+
+未覆盖（诚实标注）
+  本篇不运行模型、不重算评测指标。分层与阅读顺序属编辑判断，
+  若要修订能力阶梯位置，须先更新 K-MOD-001 的版本与修正历史。

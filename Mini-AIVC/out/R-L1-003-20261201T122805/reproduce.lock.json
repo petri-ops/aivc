@@ -1,0 +1,39 @@
+{
+  "run_id": "R-L1-003-20261201T122805",
+  "stage": "l1",
+  "created_at": "2026-12-01T12:28:05.497363+00:00",
+  "command": "python scripts/run_stage.py --stage l1 --config configs/l1_perturbation.yaml",
+  "python": "3.14.0",
+  "git": {
+    "commit": "da547cf5b9b57ec33ae9f9f17c8f161404049b33",
+    "dirty": true
+  },
+  "config": {
+    "path": "configs/l1_perturbation.yaml",
+    "sha256": "e6ef7819fe6f07b077bf52b79beee737c241401c4af46a6e02a0c2adcb0cabc4",
+    "resolved_sha256": "824282c66b0737b0e3b1fe2c9274dbb9d79bd9bbb06ad52665dcda1f31d8aff5"
+  },
+  "data": [],
+  "seed": 42,
+  "metrics": {
+    "no_change_mse": 0.40110614492789054,
+    "no_change_mae": 0.38105884194374084,
+    "no_change_pearson_delta": 0.0,
+    "no_change_pds": 0.5,
+    "no_change_deg_overlap": 0.1111111111111111,
+    "mean_delta_mse": 0.409114782453823,
+    "mean_delta_mae": 0.45781388372415677,
+    "mean_delta_pearson_delta": 0.31013531189536714,
+    "mean_delta_pds": 0.5,
+    "mean_delta_deg_overlap": 0.1437908496732026
+  },
+  "artifacts": [
+    "report_card.json",
+    "report.md",
+    "config.frozen.yaml",
+    "environment.freeze.txt",
+    "reproduce.lock.json"
+  ],
+  "practice_id": null,
+  "extra": {}
+}

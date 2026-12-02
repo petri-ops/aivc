@@ -1,0 +1,70 @@
+{
+  "run_id": "R-L1-002-20261201T121244",
+  "stage": "l1",
+  "created_at": "2026-12-01T12:12:44.949596+00:00",
+  "command": "python scripts/run_stage.py --stage l1 --config out\\R-L1-001-20261201T121237\\config.frozen.yaml",
+  "python": "3.14.0",
+  "git": {
+    "commit": "da547cf5b9b57ec33ae9f9f17c8f161404049b33",
+    "dirty": true
+  },
+  "config": {
+    "path": "out\\R-L1-001-20261201T121237\\config.frozen.yaml",
+    "sha256": "98b078d614c6237213ff8d958e2155034118ad286fa8e11970cfbc99bbf88672",
+    "resolved_sha256": "e3ae948365c4c952524ff14b9596e25642b545ee4a93010d89154793d53ddae7"
+  },
+  "data": [
+    {
+      "role": "raw",
+      "path": "data\\raw\\DatlingerBock2021.h5ad",
+      "md5": "5cfbcb4770e9c859a07b2cc44fd12066",
+      "sha256": "9f8c35058d71442a904391dabf6574bbb24ae31ed00cef5d4e4ed498828f3592",
+      "size_bytes": 33600780,
+      "expected_md5": "5cfbcb4770e9c859a07b2cc44fd12066",
+      "expected_size_bytes": 33600780
+    },
+    {
+      "role": "processed",
+      "path": "data\\processed\\datlinger2021\\norman.npz",
+      "md5": "f8522ce1bbeca94ef97c2288f29d18f8",
+      "sha256": "6509eea53d749b479ad00ecba8bf74970f823e8100a8cffcac0c8a02fef46ceb",
+      "size_bytes": 6444599
+    },
+    {
+      "role": "processed",
+      "path": "data\\processed\\datlinger2021\\norman_obs.csv",
+      "md5": "fd13394d3a04cf276770a976b6c4b0f3",
+      "sha256": "c22024d1651098a649ce122f809f3624ff18af76f648425d077f447a30d0de26",
+      "size_bytes": 371849
+    },
+    {
+      "role": "processed",
+      "path": "data\\processed\\datlinger2021\\norman_var.csv",
+      "md5": "a4318e6d6b55a6866dc3afab06d59bbd",
+      "sha256": "ce11417ae5c95ac82d3feebd5d7ad9238e9442b78b9403e20c0fe017a3c911ff",
+      "size_bytes": 14784
+    }
+  ],
+  "seed": 42,
+  "metrics": {
+    "no_change_mse": 0.011922216447763626,
+    "no_change_mae": 0.0799485591500532,
+    "no_change_pearson_delta": 0.0,
+    "no_change_pds": 0.1,
+    "no_change_deg_overlap": 0.0,
+    "mean_delta_mse": 0.006337852535239263,
+    "mean_delta_mae": 0.058105074399664225,
+    "mean_delta_pearson_delta": 0.6852465020044735,
+    "mean_delta_pds": 0.1,
+    "mean_delta_deg_overlap": 0.2048196471571085
+  },
+  "artifacts": [
+    "report_card.json",
+    "report.md",
+    "config.frozen.yaml",
+    "environment.freeze.txt",
+    "reproduce.lock.json"
+  ],
+  "practice_id": null,
+  "extra": {}
+}

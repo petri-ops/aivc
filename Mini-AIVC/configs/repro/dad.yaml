@@ -1,0 +1,33 @@
+# Deep Adaptive Design (DAD): original vs scaled reproduction settings.
+# Reference: Foster et al., ICML 2021, arXiv:2103.02438.
+paper: Deep Adaptive Design
+stage: l4
+citation: "Foster et al., ICML 2021, arXiv:2103.02438"
+official_code: "see paper/project page"
+
+original:
+  policy: "amortized policy network"
+  rounds: "many"
+  designs_per_round: "variable"
+  objective: "expected information gain"
+  benchmark: "general sequential design tasks"
+
+scaled:
+  policy: "small MLP/Transformer"
+  rounds: 5
+  designs_per_round: 10
+  candidate_pool: "50-100 perturbations"
+  oracle: "held-out Norman perturbations"
+
+fidelity:
+  sequential_design: faithful
+  amortized_policy: scaled
+  history_encoder: faithful
+  information_gain: approximated
+  benchmark: approximated
+
+deviations:
+  - "policy reduced: compute"
+  - "information gain approximated: complexity"
+  - "general benchmark -> cell oracle: domain transfer"
+  - "fewer rounds/designs: teaching"
