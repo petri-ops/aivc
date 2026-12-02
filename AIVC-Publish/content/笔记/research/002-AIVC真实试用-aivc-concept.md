@@ -55,7 +55,7 @@ evidence: "自编综述 §1.3–1.5；Cell 2024 / 2026 原文待补；content/�
 
 ![概念边界](../../素材/research/002-aivc-concept/fig2_concept_boundary.png)
 
-## 4 严格复现与证据链
+## 4 证据链与图表说明
 
 出图命令与自检：
 
