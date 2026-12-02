@@ -107,3 +107,24 @@ The flow is **per block**, not a global pipeline. There is no required order
 L0 → L1 → L2; each practice record is independently executable and reproducible.
 
 Never reverse the flow: notes must not be used as the source of metric values, and Mini-AIVC must not import from AIVC-Notes.
+
+## Change propagation and sync closure
+
+A change is complete only when all dependent files have been updated:
+
+```text
+article content/title/status
+  → paired deep note + XHS正文
+  → 选题清单.md
+  → README.md / AGENT_HANDOFF.md / timeline.md when status or count changes
+  → skill/template when the rule changes
+  → rebuild output/aivc-site + output/xhs-site
+  → commit + push
+  → CI success + Pages success
+```
+
+`pipeline/check_sync.py` checks article pairs, article-card fields, reader-facing
+text, forbidden self-proof/path text, and backlog coverage. CI and Pages both
+run it before building. Generated sites are never hand-edited.
+
+One fact has one authoritative source; do not leave stale duplicated statements.

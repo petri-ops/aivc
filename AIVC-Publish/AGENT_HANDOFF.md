@@ -43,13 +43,28 @@ python pipeline/build_xhs_console.py
 1. **主题**：只讲清一个核心判断；不把「领域综述」当主题。
 2. **目的**：读者读完应改变一个判断，或能做一件事；不写泛泛「了解 X」。
 3. **实践**：至少有一项真实动作，类型可以是 Mini-AIVC run、论文原文核查、真实数据图复现、代码实验或人工看图复核；没有实践就先不做文章。
-4. **证据链**：每个核心判断都要挂来源层级和产物路径：`AIVC-Notes` 的 `K-*` / `P-*`、Mini-AIVC 的 `R-*` run、`papers/originals/` 原文快照、`content/素材/**/originals/` 原图页、`repro_transcript.txt`、`make_figs.py`。原文快照必须记录 URL / PDF 路径、抓取日期、SHA256 与关键段落；关键图必须使用原文图并标注来源，程序图必须标为 repro/visualization。
+4. **来源**：正文只写读者能核对的官方页面 / 论文 / 公开资料名称与链接。原文快照、SHA256、校验记录和复现脚本只保留在 GitHub 仓库中，不进入读者文章。
 
 模板已把这些字段放在 `_TEMPLATE-真实试用.md` 和 `_TEMPLATE-小红书-正文.md` 的文章卡 / META 区。写稿前先填文章卡，写完后检查正文是否真的围绕主题和目的服务。
 
+## 全局同步规则
+
+文章不是孤立文件。改一篇文章，必须在同一次提交中同步所有关联内容：
+
+```text
+文章正文 + 小红书正文
+  → content/选题清单.md
+  → README.md / AGENT_HANDOFF.md / AIVC-Notes/timeline.md（状态、层级、数量变化时）
+  → skill / template（规则变化时）
+  → 重建 output/aivc-site 与 output/xhs-site
+  → push 后等待 CI + Pages 成功
+```
+
+`pipeline/check_sync.py` 是同步门禁，检查双文件配对、文章卡字段、来源字段、选题清单收录，以及正文里是否残留自证/路径/命令。CI 与 Pages 都会在构建前运行它。
+
 ## 成功标准
 
-1. `check_env.py` 输出 `FAIL=0`（WARN 不阻塞）
+1. `check_env.py` 输出 `FAIL=0`（WARN 不阻塞）；`check_sync.py` 输出 `SYNC CHECK: OK`
 2. 每篇文章卡四字段齐全：主题 / 目的 / 实践 / 来源
 3. `build_lab_site.py` 生成 `output/aivc-site/index.html` + `style.css`，无异常
 4. 每篇笔记的 `gate_lint.py` 判 `ERROR=0`

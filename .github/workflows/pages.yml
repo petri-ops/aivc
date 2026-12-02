@@ -36,6 +36,10 @@ jobs:
         run: mkdocs build --strict --site-dir ../site-dist
         working-directory: AIVC-Notes
 
+      - name: Check publish sync
+        run: python pipeline/check_sync.py
+        working-directory: AIVC-Publish
+
       - name: Build AIVC Publish static site
         run: |
           python pipeline/build_lab_site.py

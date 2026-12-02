@@ -32,3 +32,4 @@
 - 001 / 004 / 010 状态改为 `source-check`，002 维持 `partial-real`；当前还没有 `code-practice` 文章。
 - 原文复核规则加入 skill：正式 `source-check` 文章必须保存原文快照 / SHA256，关键图表使用原文图并标注，程序图标为 repro/visualization。
 - 001 / 004 接入 VCC 2026 官方 HTML 快照、`.source.md` 与官方关键图；010 接入 OmniVCBench PDF SHA256、Figure 1/2 与 Table 2 原页截图。
+- 固化全局一致性规则：文章修改必须同步双文件、选题清单、README、AGENT_HANDOFF、时间线与相关规则；新增 `pipeline/check_sync.py`，CI 与 Pages 构建前执行一致性门禁。

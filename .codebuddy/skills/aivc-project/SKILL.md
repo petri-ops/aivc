@@ -23,6 +23,40 @@ Main interface: `Mini-AIVC/out/<run_id>/reproduce.lock.json`. Notes reference ru
 
 See `references/layout.md` for the full directory tree and responsibility boundaries.
 
+## Global consistency rule
+
+Treat the workspace as one system. A change is not complete until every
+downstream artifact that depends on it has been updated and the generated
+sites have been rebuilt. Partial updates are forbidden.
+
+### Change propagation map
+
+| Changed source | Must also update |
+|---|---|
+| Article content / title / section headings | deep note, paired XHS正文, `content/选题清单.md`, `AGENT_HANDOFF.md` current status, generated sites |
+| Article status / tier / count | `content/选题清单.md`, `README.md`, `AIVC-Notes/content/timeline.md`, `AGENT_HANDOFF.md` |
+| Article source or facts | reader-facing source line only; keep snapshots/checksums in `papers/originals/` and `repro_transcript.txt`; update both article files if the interpretation changes |
+| Article writing rule / template | skill, template files, `AGENT_HANDOFF.md`, `README.md`, and existing articles affected by the rule |
+| Mini-AIVC run / metric | `Mini-AIVC/out/R-*/reproduce.lock.json` is authoritative; referencing `P-*` note and any published article must be updated to the new run_id |
+| K/P knowledge or practice block | `AIVC-Notes/content/index.md`, `timeline.md`, linked K/P blocks, and any article that references them |
+
+### Single source of truth
+
+- One fact has one authoritative source. Do not keep competing copies.
+- Generated files (`AIVC-Publish/output/`, `AIVC-Notes/site/`) are never edited by hand; rebuild them from source.
+- Status/count/title statements must be consistent across `README.md`, `AGENT_HANDOFF.md`, `选题清单.md`, article frontmatter, and `timeline.md`.
+- If a rule changes, existing content must be migrated in the same commit; do not leave legacy wording behind.
+
+### Required closure before commit
+
+1. Update all dependent files listed in the propagation map.
+2. Run `python pipeline/gate_lint.py` on both article files.
+3. Run `python pipeline/check_sync.py`.
+4. Run `python pipeline/check_env.py`.
+5. Rebuild `build_lab_site.py` and `build_xhs_console.py`; run `mkdocs build --strict` when notes changed.
+6. Commit and push only after local checks pass.
+7. Wait for GitHub CI and Pages to succeed. If either fails, fix in the same branch before declaring done.
+
 ## ID scheme (only three prefixes)
 
 | Prefix | Meaning | Example | Mutability |
@@ -133,7 +167,7 @@ AIVC-Notes, media summaries, or prior drafts.
 - When the source contains a key figure or table, include the original figure/page in the article and label it as the original; generated charts must be labeled as repro/visualization.
 - Every core number or claim must cite a source level: original source, official summary, paper text, AIVC-Notes block, or run lock.
 - If original-source verification is missing, keep status `partial-real`; do not use `source-check`.
-- The article's evidence section must include the source URL or local snapshot path, plus checksum/page references where applicable.
+- Reader-facing article正文 includes only a natural source line or link; local snapshot paths, checksums, and verification notes stay in GitHub source files.
 
 Workflow:
 
@@ -192,6 +226,8 @@ Publishing content must not create new K/P IDs or metric claims; it may referenc
 - No running model code from `AIVC-Notes` or `AIVC-Publish`; execution belongs to `Mini-AIVC`.
 - No new K/P IDs from `AIVC-Publish`; publishing references existing notes and evidence.
 - No generated `AIVC-Publish/output/` source files; it is rebuildable output only.
+- No article-only edits: paired draft, backlog, status/count docs, and generated sites must stay consistent.
+- No push before `check_sync.py`, article lint, environment check, site builds, and CI/Pages have passed.
 
 ## Resources
 

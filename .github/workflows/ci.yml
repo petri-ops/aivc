@@ -59,3 +59,5 @@ jobs:
           pip install -r requirements.txt
       - name: Environment check
         run: python pipeline/check_env.py
+      - name: Sync consistency
+        run: python pipeline/check_sync.py
