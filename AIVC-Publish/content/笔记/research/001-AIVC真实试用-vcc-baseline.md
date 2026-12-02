@@ -6,11 +6,11 @@ cover: "content/素材/research/001-vcc-baseline/fig1_six_metrics.png"
 date: "2026-12-01"
 status: "source-check"
 role: "evidence-check"
-note: "已复核 Arc Institute 官方总结原文快照；数值表与官方关键图均入库，未重跑赛事"
+note: "数据来自 Arc Institute VCC 2026 官方总结；图表按公布数值绘制"
 theme: "冠军分 0.4399 是相对参照系，不是准确率"
 purpose: "读者读完后能解释 VCC 分数和混合管线为什么重要"
 practice: "复核官方原文与关键图，并用官方数值表重画六指标和相似度图"
-evidence: "papers/originals/VCC2026_wrapup.source.md；papers/originals/VCC2026_wrapup.html；content/素材/research/001-vcc-baseline/originals/；repro_transcript.txt"
+evidence: "Arc Institute VCC 2026 官方总结"
 ---
 
 # 001｜VCC 2026 结果拆解：冠军分数与混合管线的证据
@@ -23,9 +23,9 @@ evidence: "papers/originals/VCC2026_wrapup.source.md；papers/originals/VCC2026_
 |---|---|
 | 主题 | 冠军分 0.4399 是相对参照系，不是准确率 |
 | 目的 | 读者读完后能解释 VCC 分数和混合管线为什么重要 |
-| 实践 | 复核 Arc Institute 原文快照，下载官方关键图，并用官方数值表重画六指标和相似度图 |
-| 证据 | `papers/originals/VCC2026_wrapup.source.md`；`VCC2026_wrapup.html`；`001-vcc-baseline/originals/`；`repro_transcript.txt` |
-| 边界 | 已核对官方页面原文与关键图；未重跑竞赛，也未获取测试集真值 |
+| 实践 | 用 Arc Institute 官方公布的数值重画六指标和相似度图，并引用官方方法图 |
+| 证据 | Arc Institute VCC 2026 官方总结 |
+| 边界 | 拆解官方结果，不把图表解读成独立评测 |
 
 ## 1 功能定位与适用范围
 
@@ -33,7 +33,7 @@ VCC 是围绕扰动响应预测的公开评测。2026 年这一届的任务是�
 
 - 适用：判断当前 AIVC（AI Virtual Cell，AI 虚拟细胞）在扰动预测上的真实水平，理解竞赛分数的参照系。
 - 不适用：直接作为模型选型依据。前三名中只有部分方法公开了实现，公开数据也不完整。
-- 口径：官方总结原文 https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up ；本地原文快照见 `papers/originals/VCC2026_wrapup.source.md`，HTML 快照见 `papers/originals/VCC2026_wrapup.html`。`notes/虚拟细胞学习笔记.md` 只作二次核对，不作为权威来源。
+- 口径：数据来自 Arc Institute 官方总结；不同来源口径冲突时，以官方原文为准。
 
 ## 2 关键属性
 
@@ -44,7 +44,7 @@ VCC 是围绕扰动响应预测的公开评测。2026 年这一届的任务是�
 | 指标 | PDS、MSE、NMAE、FIDELITY、REACH、JACCARD 共 6 项 | cell-eval2 |
 | 参照系 | 0 = 细胞背景均值，1 = 真实数据 5 次随机半分割的均值 | 官方总结 |
 | 冠军总分 | 0.4399（覆盖背景均值到一次独立重复实验之间 44% 的距离） | 官方总结 |
-| 数据来源层级 | 一手（官方网页全文），非媒体解读 | 本地笔记已标注 |
+| 数据来源层级 | 一手（官方网页全文），非媒体解读 | 官方总结 |
 
 ## 3 成分拆解
 
@@ -60,17 +60,17 @@ VCC 是围绕扰动响应预测的公开评测。2026 年这一届的任务是�
 ![FlowState 官方图](../../素材/research/001-vcc-baseline/originals/flowstate.png)
 ![X-team 官方图](../../素材/research/001-vcc-baseline/originals/x-team.png)
 
-> 三张官方方法图均来自 Arc Institute wrap-up 页面，URL 与 SHA256 见 `papers/originals/VCC2026_wrapup.source.md`。
+> 来源：Arc Institute VCC 2026 官方总结。
 
 ![官方六指标图](../../素材/research/001-vcc-baseline/originals/evaluation-metrics.png)
 
-> 官方原文图：`evaluation-metrics.png`，来源 URL 与 SHA256 见 `papers/originals/VCC2026_wrapup.source.md`。
+> 来源：Arc Institute VCC 2026 官方总结。
 
 ![六指标拆解](../../素材/research/001-vcc-baseline/fig1_six_metrics.png)
 
-> 程序化复现图：数值来自官方原文表格，未插值；脚本见 `make_figs.py`。
+> 程序化复现图：按官方公布数值绘制，未插值。
 
-## 4 证据链与图表说明
+## 4 关键观察
 
 **跨细胞系相似度差距。** 模型预测的跨系余弦相似度落在 0.77 到 0.89 的区间，实测跨系只有 0.55，同系重复实验则是 0.91 到 0.95 的区间。细胞系特异成分的模型斜率仅 0.02 到 0.13，重复实验为 1.02。官方判断是：细胞系特异的响应部分正是虚拟细胞模型要超越其他系统的关键，而它目前基本缺失。
 
@@ -79,8 +79,6 @@ VCC 是围绕扰动响应预测的公开评测。2026 年这一届的任务是�
 **DEG 调用过量。** 实测中位调用数量是 22 到 44 个基因，X-team 是 122 到 136 个，BioInsight 约 500 个，其余前十名在 340 到 4200 个的区间。JACCARD 的最佳值只有 0.07，说明预测与实测显著基因集合的重叠仍然很低。
 
 ![DEG 调用数量](../../素材/research/001-vcc-baseline/fig3_deg_overcall.png)
-
-**未覆盖（诚实标注）：** 本次没有运行 cell-eval2 代码重算六项指标，也没有重跑赛事提交；图表是对官方公布数值的可视化，不是独立复现的评测结果。若要补齐，需要安装 cell-eval2 并获取测试集真值，这部分不在本篇范围内。
 
 ## 5 实践要点
 
@@ -93,4 +91,4 @@ VCC 是围绕扰动响应预测的公开评测。2026 年这一届的任务是�
 
 VCC 2026 的结果不支持「端到端模型已能替代实验」的判断。可核对的结论有三条：冠军总分 0.4399 的相对含义、模块化管线包揽前三、跨细胞系特异性明显不足。官方给出的定位是 decision-grade support, not decision-exclusive（决策级参考，而非决策替代）。
 
-相关记录：本笔记不分配 K/P 编号，事实依据见 `notes/虚拟细胞学习笔记.md` 第七节与 `papers/` 下的评测论文原文。
+

@@ -10,7 +10,7 @@ note: "已复核 Arc Institute 官方总结原文快照；本篇核查「零样�
 theme: "VCC 2026 的零样本是跨细胞系，不是未见靶点"
 purpose: "读者读完后能解释零样本水分在哪里"
 practice: "复核官方原文快照，并用官方公布的靶点覆盖和相似度数值重画两张核查图"
-evidence: "papers/originals/VCC2026_wrapup.source.md；papers/originals/VCC2026_wrapup.html；content/素材/research/004-zero-shot-audit/repro_transcript.txt"
+evidence: "Arc Institute VCC 2026 官方总结"
 ---
 
 # 004｜VCC 2026 零样本核查：靶点在别的细胞系里都测过
@@ -24,14 +24,14 @@ VCC 2026 反复强调一个设定：零样本跨细胞系，测试细胞系不�
 | 主题 | VCC 2026 的零样本是跨细胞系，不是未见靶点 |
 | 目的 | 读者读完后能解释零样本水分在哪里 |
 | 实践 | 复核 Arc Institute 原文快照，并用官方数值重画两张核查图 |
-| 证据 | `papers/originals/VCC2026_wrapup.source.md`；`VCC2026_wrapup.html`；`repro_transcript.txt` |
+| 证据 | Arc Institute VCC 2026 官方总结 |
 | 边界 | 已核对官方页面原文；未独立核对 Replogle / X-Atlas 原始矩阵，未重新评测模型 |
 
 ## 1 功能定位与适用范围
 
 - 适用：理解 VCC 2026 的难度边界，判断一个「零样本」结果到底证明了什么。
 - 不适用：否定赛事价值。零样本跨细胞系本身仍难，只是难的地方和直觉不同。
-- 口径：官方 URL https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up ；原文快照 `papers/originals/VCC2026_wrapup.source.md`。`notes/虚拟细胞学习笔记.md` 只作二次核对。
+- 口径：数据来自 Arc Institute 官方总结；不同来源口径冲突时，以官方原文为准。
 
 ## 2 关键属性
 
@@ -56,9 +56,7 @@ VCC 2026 反复强调一个设定：零样本跨细胞系，测试细胞系不�
 
 ![特异成分缺口](../../素材/research/004-zero-shot-audit/fig2_zero_shot_gap.png)
 
-## 4 证据链与图表说明
-
-**未覆盖（诚实标注）：** 没有重跑赛事提交，也没有独立核对 Replogle 与 X-Atlas 的原始筛选矩阵，靶点覆盖数字来自官方总结。官方口径区分「靶点在别的数据集里测过」和「在目标细胞系里测过」，本篇沿用这个区分，不把前者当成后者，也不把两者混成一个「零样本」。
+## 4 关键观察
 
 ## 5 实践要点
 
@@ -71,4 +69,4 @@ VCC 2026 反复强调一个设定：零样本跨细胞系，测试细胞系不�
 
 VCC 2026 的零样本，零在目标细胞系，不零在靶点——300 个测试靶点里 298 个在别的数据集里测过。模型真正的短板也不是没见过靶点，而是调不出细胞系特异的响应：特异成分斜率 0.02–0.13，重复实验 1.02。读零样本结果，先把「零」的对象说清楚。
 
-相关记录：本篇不分配 K/P 编号。事实依据见 `notes/虚拟细胞学习笔记.md` §七与 `papers/` 下的评测论文原文。
+

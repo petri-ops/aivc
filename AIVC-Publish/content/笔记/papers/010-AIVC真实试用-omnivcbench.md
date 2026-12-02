@@ -10,7 +10,7 @@ note: "已复核论文 PDF 原文、Table 2 与 Figure 1/2 原页；本篇为论
 theme: "预测能力强，不等于会解释实验图表"
 purpose: "读者读完后知道 AIVC 的解释层仍然很弱"
 practice: "复核论文 PDF 原页，抽取原文数字并重画模型对照和 L1/L2/L3 分解图"
-evidence: "papers/originals/OmniVCBench.source.md；papers/OmniVCBench_arXiv2026.pdf；content/素材/papers/010-omnivcbench/originals/；repro_transcript.txt"
+evidence: "OmniVCBench 论文原文"
 ---
 
 # 010｜OmniVCBench 解读：最强模型看实验图表只有 3.28 分
@@ -24,14 +24,14 @@ evidence: "papers/originals/OmniVCBench.source.md；papers/OmniVCBench_arXiv2026
 | 主题 | 预测能力强，不等于会解释实验图表 |
 | 目的 | 读者读完后知道 AIVC 的解释层仍然很弱 |
 | 实践 | 复核论文 PDF 原页，抽取原文数字并重画模型对照和 L1/L2/L3 分解图 |
-| 证据 | `papers/originals/OmniVCBench.source.md`；论文 PDF；`010-omnivcbench/originals/`；`repro_transcript.txt` |
+| 证据 | OmniVCBench 论文原文 |
 | 边界 | 已核对论文原页；未下载 6077 题数据集，未重跑 OmniVCBench |
 
 ## 1 功能定位与适用范围
 
 - 适用：理解 AIVC 的「解释层」现状，判断多模态大模型能不能当生物学推理的助手。
 - 不适用：当作扰动预测能力的排名。这里测的是读图与推理，不是表达谱预测。
-- 口径：`papers/OmniVCBench_arXiv2026.pdf` 与 `papers/originals/OmniVCBench.source.md`；`notes/虚拟细胞学习笔记.md` 只作二次核对。
+- 口径：数据来自 OmniVCBench 论文原文；二手笔记只作交叉核对。
 
 ## 2 关键属性
 
@@ -54,21 +54,21 @@ evidence: "papers/originals/OmniVCBench.source.md；papers/OmniVCBench_arXiv2026
 
 ![论文 Figure 1 原页](../../素材/papers/010-omnivcbench/originals/paper-page-02.png)
 
-> 论文 Figure 1 原页：AIVC workflow 中的解释层位置。来源与 SHA256 见 `papers/originals/OmniVCBench.source.md`。
+> 来源：OmniVCBench 论文 Figure 1。
 
 ![论文 Figure 2 原页](../../素材/papers/010-omnivcbench/originals/paper-page-05.png)
 
-> 论文 Figure 2 原页：数据构建与双轨评测流程。
+> 来源：OmniVCBench 论文 Figure 2。
 
 ![模型对照](../../素材/papers/010-omnivcbench/fig1_model_comparison.png)
 
-> 程序化复现图：数值来自论文 Table 2 / §4.2，脚本见 `make_figs.py`。
+> 程序化复现图：按论文公布数值绘制，未插值。
 
 **头部模型也只拿 3.28。** GPT-5.6-sol 两条轨都排第一，MCQ 55.1%，开放题 3.28/5。开权重模型 MCQ 落在 15.9% 到 33.8%，开放题全部低于 2.40。差距明显，但头部模型自己也没到能用的水平。3.28 分放在 1 到 5 的量表里，大概就是「说对了一部分，机制讲不全」。
 
 ![论文 Table 2 原页](../../素材/papers/010-omnivcbench/originals/paper-page-08.png)
 
-> 论文 Table 2 原页：本文使用的 MCQ / AIVC-Judge 数字以此表为准。
+> 来源：OmniVCBench 论文 Table 2。
 
 **L2 到 L3 掉得最狠。** GPT-5.6-sol 的开放题分数，L2 是 3.68，L3 掉到 2.76。MCQ 也是 L2 60.6%、L3 44.2%。解释已有结果还行，自己提假设就明显不行。有意思的是，掉分集中在「没给提示的批判性」维度；在附录一个冻结的 24 题小样本里，同样的回答又拿到 4.75 到 4.83。这说明分数下滑有一部分是评分场景造成的，不完全是回答质量。这一点作者自己标了出来，读分数时要留个心眼。
 
@@ -76,11 +76,11 @@ evidence: "papers/originals/OmniVCBench.source.md；papers/OmniVCBench_arXiv2026
 
 **看图确实有用，但没图也能猜不少。** 在分层的 300 题样本上，三位人工标注者的 MCQ 准确率是 55.3% 到 74.7%，GPT-5.6-sol 带图是 57.3%，落在人的区间里。去掉图，同一批题掉到 34.7%，不过仍是随机基线 16.7% 的两倍。图有实质贡献，但题干、选项线索和领域先验也撑起了一部分。两个开权重模型去掉图后分数没掉，说明它们压根没怎么用图。
 
-## 4 证据链与图表说明
+## 4 关键观察
 
 **口径差异（保留，不混用）：** 旧笔记写「开源模型 MCQ 约 15.9%–30.5%」，论文原文 Table 2 和 §4.2 明确写的是 15.9%–33.8%，上限来自 Qwen3-VL-8B 的 33.8%。30.5% 对应的是 Qwen3-VL-4B，疑为旧笔记取了个别模型当上限。本篇按一手论文口径用 33.8%，旧值弃用，这里记一笔以免后续混用。
 
-**未覆盖（诚实标注）：** 没有下载 6077 题数据集重跑评测，也没有复现 AIVC-Judge 的打分流程。图表是论文原文数值的可视化，不是独立评测结果。
+
 
 ## 5 实践要点
 
@@ -93,4 +93,4 @@ evidence: "papers/originals/OmniVCBench.source.md；papers/OmniVCBench_arXiv2026
 
 OmniVCBench 把评测推进到「解释层」：读图推断、机制解释、假设提出。最强的 GPT-5.6-sol 也只拿 3.28/5，开权重模型全部低于 2.40，L3 假设提出是共同短板。这个结果和 VCC 那边的结论对得上：AIVC 在 L1 能用，L3 到 L4 还是示范。
 
-相关记录：本篇不分配 K/P 编号。一手数据见 `papers/OmniVCBench_extracted.txt`（Table 2、§4.2、Appendix A.9）；二手交叉核对见 `notes/虚拟细胞学习笔记.md` §七。
+
