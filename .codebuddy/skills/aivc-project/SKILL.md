@@ -100,8 +100,28 @@ Every article must first complete a four-field article card:
 
 - **主题**: one core judgment; not a general "field overview".
 - **目的**: what judgment the reader should change, or what the reader should be able to do.
-- **实践**: one real action anchoring the article — a Mini-AIVC run, source verification, figure reproduction, code experiment, or documented human review.
-- **证据链**: source level and artifact path for each core judgment — `K-*` / `P-*`, `R-*`, `papers/` original text, `repro_transcript.txt`, `make_figs.py`.
+- **实践**: one real action anchoring the article — a Mini-AIVC run, original-source verification, real-data figure reproduction, code experiment, or documented human review.
+- **证据链**: source level and artifact path for each core judgment — `K-*` / `P-*`, `R-*`, `papers/` original text, official summaries, `repro_transcript.txt`, `make_figs.py`.
+
+### Evidence tiers for publishing
+
+Classify every article before writing:
+
+| Tier | Name | Value | Counts as formal article? |
+|---|---|---|---|
+| A | Navigation / internal structure map | Helps the author and readers find the map; no standalone evidence | No |
+| B | Original-source verification | Checks a claim against official summary or paper text and explains口径 | Yes |
+| C | Code/data practice | Has a real run, lock file, real-data reproduction, or code experiment | Yes, preferred |
+| D | Biological validation | Wet-lab or external biological validation | Out of current scope |
+
+Rules:
+
+- Tier A is `status: navigation`; it must not be counted as a formal实战 article and must not present structural diagrams as evidence.
+- Tier B is `status: source-check`; it must identify the exact source table/section or official text and state what was checked.
+- Tier C is `status: code-practice`; it must include a `run_id` or equivalent reproducible artifact.
+- `partial-real` means the evidence chain is incomplete; do not promote it to source-check/code-practice until the missing original source or run is added.
+- AI-generated summaries, AI-generated diagrams, and template aesthetics are **not practice** by themselves. They may support an article but cannot be the reason an article exists.
+- An article is not useful merely because it is polished. It must help the reader make a judgment they could not make before reading.
 
 Workflow:
 
@@ -150,6 +170,8 @@ Publishing content must not create new K/P IDs or metric claims; it may referenc
 - No test-set tuning. Fixed split, fixed seed, fixed metrics.
 - No copying metrics from lock files into notes as "the value" — reference the run ID.
 - No article without theme, purpose, practice anchor, and evidence chain.
+- No navigation page or AI-generated structure diagram counted as a formal article.
+- No `full-real` status for source verification until the original source is checked; use `source-check` or `partial-real`.
 - No deleting IDs; deprecate with tombstone.
 - No raw data, virtualenvs, or large binaries in git.
 - No running model code from `AIVC-Notes` or `AIVC-Publish`; execution belongs to `Mini-AIVC`.

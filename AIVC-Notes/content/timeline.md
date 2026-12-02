@@ -27,3 +27,6 @@
 - 000 定位修正为系列导航页，001 定位为第一篇正式实战文章；
 - 002 因尚未核验原始 Cell 综述全文，状态从 `full-real` 降为 `partial-real`，待补真实综述原文后升级；
 - 发布主线规则固化：每篇文章必须有主题、目的、实践、证据链。
+- 真实性分层固化到 skill：`navigation` 不算正式文章，`source-check` / `code-practice` 才算正式文章，`partial-real` 表示证据链不完整；
+- 000 从 `full-real` 降级为 `navigation`，图 2 明确为内部结构示意，不作为证据图；
+- 001 / 004 / 010 状态改为 `source-check`，002 维持 `partial-real`；当前还没有 `code-practice` 文章。

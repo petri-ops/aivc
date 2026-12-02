@@ -51,6 +51,12 @@ Rules:
 - Articles are the main work line, but each article must be practice-grounded.
 - Before drafting, complete the article card: 主题 / 目的 / 实践 / 证据链.
 - 主题 = one core judgment; 目的 = reader's changed judgment or action; 实践 = real action with anchor; 证据链 = source level + artifact path.
+- Classify the article tier before writing:
+  - `navigation` / A: map or internal structure; not a formal article; never present as evidence.
+  - `source-check` / B: verification against an official summary or paper section; formal article.
+  - `code-practice` / C: real run, lock file, or code/data experiment; preferred formal article.
+  - `partial-real`: evidence chain incomplete; do not present as full-real.
+- AI summaries, generated diagrams, and template aesthetics are not practice. They can support an article, but cannot be its reason for existence.
 - Select topics from `content/选题清单.md`; each draft must list source notes/papers/evidence.
 - `content/笔记/` holds both long-form trial notes and XHS正文 drafts.
 - `output/` is generated only; rebuild via `pipeline/build_lab_site.py` and `pipeline/build_xhs_console.py`.

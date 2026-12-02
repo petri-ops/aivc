@@ -154,7 +154,7 @@ python pipeline/check_env.py
 # WARN 为 bcftools/samtools/bgzip/tabix/playwright 可选链路，不阻塞出图/机检/建站
 ```
 
-已完成 P0 五篇：000 系列导航页（三层框架提纲，不算第一篇实战文章）、001「AI虚拟细胞冠军打不过基线」（第一篇正式实战文章）、002「虚拟细胞两年换了两次定义」（`partial-real`：原始 Cell 综述尚未核验）、004「零样本的水分有多大」（VCC 靶点核查）、010「最强GPT看图表只有3.28分」（OmniVCBench 解读）。
+已完成 P0 五篇文章包，但按真实性分级重新计数：000 是 `navigation` 系列导航页，不算正式文章；001 / 004 / 010 是 `source-check` 正式文章；002 是 `partial-real`，原始 Cell 综述尚未核验；当前还没有 `code-practice` 文章，008 是下一篇。结构图只作为内部示意，不作为证据图。
 
 每篇均为双文件笔记（深度稿 + 小红书正文）+ 自带素材目录（`make_figs.py` + `repro_transcript.txt` + 真实数据图）+ 5 张 1080×1440 卡片。`gate_lint.py` 全部 ERROR=0 WARN=0，`check_figs` TOTAL FAILS=0，发布台 records=5、卡片 25 张，站点 5 篇笔记页。000 固定为系列开篇，后续选题按 `content/选题清单.md` 的 P1/P2 顺延。
 

@@ -4,7 +4,7 @@ category: "真实试用"
 tags: ["AIVC", "VCC", "零样本", "评测"]
 cover: "content/素材/research/004-zero-shot-audit/fig1_target_coverage.png"
 date: "2026-12-01"
-status: "full-real"
+status: "source-check"
 role: "evidence-check"
 note: "数字来自 VCC 2026 官方总结原文；本篇核查「零样本」的定义边界，未做二次实验"
 theme: "VCC 2026 的零样本是跨细胞系，不是未见靶点"

@@ -4,7 +4,7 @@ category: "真实试用"
 tags: ["AIVC", "OmniVCBench", "评测", "论文解读"]
 cover: "content/素材/papers/010-omnivcbench/fig1_model_comparison.png"
 date: "2026-12-01"
-status: "full-real"
+status: "source-check"
 role: "paper-review"
 note: "数字来自 OmniVCBench 论文原文 Table 2 / §4.2 / Appendix A.9；本篇为论文解读，未重跑评测"
 theme: "预测能力强，不等于会解释实验图表"

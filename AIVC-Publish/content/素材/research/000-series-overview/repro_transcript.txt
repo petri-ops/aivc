@@ -14,6 +14,7 @@ fig2_capability_ladder.png
   来自 AIVC-Notes/content/knowledge/model/K-MOD-001-capability-ladder.md
   与 notes/虚拟细胞学习笔记.md 第二节。
   横轴是定性阶段，不是测量分数；图上已标注 NOT a measured score。
+  使用边界：内部结构示意，不作为证据图；长度是视觉编码，不是数据点。
 
 出图命令（任意 cwd 可运行）
   python make_figs.py

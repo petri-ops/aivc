@@ -4,7 +4,7 @@ category: "真实试用"
 tags: ["AIVC", "VCC", "评测", "虚拟细胞"]
 cover: "content/素材/research/001-vcc-baseline/fig1_six_metrics.png"
 date: "2026-12-01"
-status: "full-real"
+status: "source-check"
 role: "evidence-check"
 note: "数据来自 VCC 2026 官方总结原文；图表由官方公布数值程序化生成，未做二次实验"
 theme: "冠军分 0.4399 是相对参照系，不是准确率"
