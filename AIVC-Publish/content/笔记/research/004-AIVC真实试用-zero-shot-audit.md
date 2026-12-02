@@ -5,12 +5,27 @@ tags: ["AIVC", "VCC", "零样本", "评测"]
 cover: "content/素材/research/004-zero-shot-audit/fig1_target_coverage.png"
 date: "2026-12-01"
 status: "full-real"
+role: "evidence-check"
 note: "数字来自 VCC 2026 官方总结原文；本篇核查「零样本」的定义边界，未做二次实验"
+theme: "VCC 2026 的零样本是跨细胞系，不是未见靶点"
+purpose: "读者读完后能解释零样本水分在哪里"
+practice: "用官方公布的靶点覆盖和相似度数值重画两张核查图"
+evidence: "VCC 2026 官方总结；content/素材/research/004-zero-shot-audit/repro_transcript.txt"
 ---
 
 # 004｜VCC 2026 零样本核查：靶点在别的细胞系里都测过
 
 VCC 2026 反复强调一个设定：零样本跨细胞系，测试细胞系不给训练集。这句话容易被读成「模型见到了全新的生物学」。官方给出的数据不是这么回事。这篇只核一件事——零样本到底零在哪。
+
+## 0 文章卡
+
+| 字段 | 内容 |
+|---|---|
+| 主题 | VCC 2026 的零样本是跨细胞系，不是未见靶点 |
+| 目的 | 读者读完后能解释零样本水分在哪里 |
+| 实践 | 用官方公布的靶点覆盖和相似度数值重画两张核查图 |
+| 证据 | VCC 2026 官方总结；`content/素材/research/004-zero-shot-audit/repro_transcript.txt` |
+| 边界 | 未重新评测模型，只核查官方公布数字的口径 |
 
 ## 1 功能定位与适用范围
 

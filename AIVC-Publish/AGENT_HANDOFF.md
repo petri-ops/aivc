@@ -8,11 +8,11 @@
 - `pipeline/` 现有 11 个脚本（环境自检、文案机检、站点生成、matplotlib 卡片、出图编排、md2card 驱动、出图兜底、旧版切图、封面卡、发布台生成、发布台服务）+ 1 个样式模块 `site_assets.py`。
 - `content/笔记/` 已建 `research/`、`mini-aivc/`、`papers/` 三个分类；正式笔记数量以目录实际内容为准（模板 `_TEMPLATE-*` 不计数）。
 - `output/` 为纯产物，可随时由 `pipeline/` 重建；当前站点已生成 5 篇笔记，发布台 records=5、25 张卡片。
-- 已完成 000 系列总纲（开篇）：概念层 / 证据层 / 实践层三层框架，图 1 三层地图 + 图 2 L0–L4 阶梯（定性，非测量）；两篇机检 0/0，`check_figs` 0 FAILS，5 张卡片，发布台可识别。000 固定为系列提纲，新增选题编号从 001 顺延。
+- 已完成 000 系列导航页：概念层 / 证据层 / 实践层三层框架，图 1 三层地图 + 图 2 L0–L4 阶梯（定性，非测量）；两篇机检 0/0，`check_figs` 0 FAILS，5 张卡片，发布台可识别。000 定位为导航页，不算第一篇实战文章；001 才是第一篇正式实战文章。逐篇核对后已补文章卡字段。
 - 卡片脚本 `make_cards_matplotlib.py` 已从正文 md 读取卡片字段：`封面栏目` / `封面大字` / `封面来源` / `结语金句`（不填则用默认值）；`gate_lint.py` 已把这些字段纳入元数据豁免。
 - 已完成 P0-001：双文件笔记 `001-AIVC真实试用-vcc-baseline.md` / `001-AIVC小红书-vcc-baseline-正文.md`；素材目录 `content/素材/research/001-vcc-baseline/` 自带三张官方数据图、出图脚本与 `repro_transcript.txt`；两篇 `gate_lint` 均 ERROR=0 WARN=0，`check_figs` TOTAL FAILS=0。
 - 已完成 P0 剩余三篇（2026-12-01 深夜），站点由 2 篇扩到 5 篇：
-  - 002 概念演进：`content/素材/research/002-aivc-concept/`（架构演进图 + 概念边界图），双文件在 `content/笔记/research/`。概念来自综述 §1.3–1.5 转述，二手来源，已在笔记标注。
+  - 002 概念演进：`content/素材/research/002-aivc-concept/`（架构演进图 + 概念边界图），双文件在 `content/笔记/research/`。概念来自自编综述 §1.3–1.5 转述，尚未核验原始 Cell 综述全文；逐篇核对后降级为 `partial-real`，待补真实综述原文后升级。
   - 004 零样本核查：`content/素材/research/004-zero-shot-audit/`（靶点覆盖图 + 特异成分缺口双面板图），双文件在 `content/笔记/research/`。300 靶点中 298 个在 X-Atlas/Orion 有数据，来自 VCC 官方总结。
   - 010 OmniVCBench：`content/素材/papers/010-omnivcbench/`（模型对照图 + L1/L2/L3 分解图），双文件在 `content/笔记/papers/`。**口径差异**：旧笔记写开源 MCQ 上限 30.5%，论文原文 Table 2 / §4.2 明确为 33.8%（Qwen3-VL-8B），按一手用 33.8%，旧值记档弃用。
   - 三篇均 `gate_lint` ERROR=0 WARN=0、`check_figs` TOTAL FAILS=0，且人工看图复核无裁切。发布台 records=5，卡片 25 张（每篇 5 张）。

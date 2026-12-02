@@ -5,12 +5,27 @@ tags: ["AIVC", "OmniVCBench", "评测", "论文解读"]
 cover: "content/素材/papers/010-omnivcbench/fig1_model_comparison.png"
 date: "2026-12-01"
 status: "full-real"
+role: "paper-review"
 note: "数字来自 OmniVCBench 论文原文 Table 2 / §4.2 / Appendix A.9；本篇为论文解读，未重跑评测"
+theme: "预测能力强，不等于会解释实验图表"
+purpose: "读者读完后知道 AIVC 的解释层仍然很弱"
+practice: "从论文原文抽取数字并重画模型对照和 L1/L2/L3 分解图"
+evidence: "papers/OmniVCBench_arXiv2026.pdf；papers/OmniVCBench_extracted.txt；content/素材/papers/010-omnivcbench/repro_transcript.txt"
 ---
 
 # 010｜OmniVCBench 解读：最强模型看实验图表只有 3.28 分
 
 前面几篇讲 VCC，评的是模型能不能预测扰动后的表达。这篇换一层：模型能不能看懂细胞实验的图表，并解释、提出假设。OmniVCBench 专门测这个。结论有点扎心——最强的闭源模型在开放题上只有 3.28 分，满分 5。
+
+## 0 文章卡
+
+| 字段 | 内容 |
+|---|---|
+| 主题 | 预测能力强，不等于会解释实验图表 |
+| 目的 | 读者读完后知道 AIVC 的解释层仍然很弱 |
+| 实践 | 从论文原文抽取数字并重画模型对照和 L1/L2/L3 分解图 |
+| 证据 | `papers/OmniVCBench_arXiv2026.pdf`；`papers/OmniVCBench_extracted.txt`；`repro_transcript.txt` |
+| 边界 | 论文解读，未重跑 OmniVCBench |
 
 ## 1 功能定位与适用范围
 

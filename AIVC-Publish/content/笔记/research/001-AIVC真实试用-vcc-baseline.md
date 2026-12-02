@@ -5,12 +5,27 @@ tags: ["AIVC", "VCC", "评测", "虚拟细胞"]
 cover: "content/素材/research/001-vcc-baseline/fig1_six_metrics.png"
 date: "2026-12-01"
 status: "full-real"
+role: "evidence-check"
 note: "数据来自 VCC 2026 官方总结原文；图表由官方公布数值程序化生成，未做二次实验"
+theme: "冠军分 0.4399 是相对参照系，不是准确率"
+purpose: "读者读完后能解释 VCC 分数和混合管线为什么重要"
+practice: "用 VCC 2026 官方总结数值重画六指标参照与相似度图"
+evidence: "VCC 2026 官方总结；content/素材/research/001-vcc-baseline/repro_transcript.txt"
 ---
 
 # 001｜VCC 2026 结果拆解：冠军分数与混合管线的证据
 
 这篇拆解 VCC 2026（Virtual Cell Challenge，虚拟细胞挑战赛）的官方结果：分数怎么算、谁在赢、模型与实测差多远。所有数字来自 Arc Institute 官方总结原文，属一手来源。
+
+## 0 文章卡
+
+| 字段 | 内容 |
+|---|---|
+| 主题 | 冠军分 0.4399 是相对参照系，不是准确率 |
+| 目的 | 读者读完后能解释 VCC 分数和混合管线为什么重要 |
+| 实践 | 用 VCC 2026 官方总结数值重画六指标参照与相似度图 |
+| 证据 | VCC 2026 官方总结；`content/素材/research/001-vcc-baseline/repro_transcript.txt` |
+| 边界 | 未重跑竞赛，只核查官方总结并程序化复现图表 |
 
 ## 1 功能定位与适用范围
 

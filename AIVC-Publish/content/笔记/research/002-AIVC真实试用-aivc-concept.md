@@ -4,13 +4,28 @@ category: "真实试用"
 tags: ["AIVC", "概念", "架构", "虚拟细胞"]
 cover: "content/素材/research/002-aivc-concept/fig1_architecture_evolution.png"
 date: "2026-12-01"
-status: "full-real"
-note: "概念来自综述转述的两篇 Cell 论文；本篇为概念梳理，未做新实验，非独立复现"
+status: "partial-real"
+role: "concept"
+note: "概念来自综述转述的两篇 Cell 论文；本篇为概念梳理，未核验原始论文全文，非独立复现。真实综述原文待补"
+theme: "虚拟细胞的定义从 UR+VI 推进到 VCWM"
+purpose: "读者读完后能分清表征、扰动预测、世界模型三类说法"
+practice: "用概念对照和架构拆解生成两张结构图，并人工复核"
+evidence: "自编综述 §1.3–1.5；Cell 2024 / 2026 原文待补；content/素材/research/002-aivc-concept/repro_transcript.txt"
 ---
 
 # 002｜AIVC 概念与架构演进：从 UR+VI 到细胞世界模型
 
 这篇把「虚拟细胞」这个词的两次定义变化顺了一遍。2024 年的 Cell 路线图和 2026 年的细胞世界模型（VCWM, Virtual Cell World Model），用的是同一个名字，但要求模型干的活不一样。只做概念对齐，不引入新数字。
+
+## 0 文章卡
+
+| 字段 | 内容 |
+|---|---|
+| 主题 | 虚拟细胞的定义从 UR+VI 推进到 VCWM |
+| 目的 | 读者读完后能分清表征、扰动预测、世界模型三类说法 |
+| 实践 | 用概念对照和架构拆解生成两张结构图，并人工复核 |
+| 证据 | 自编综述 §1.3–1.5；Cell 2024 / 2026 原文待补；`repro_transcript.txt` |
+| 边界 | 当前为 `partial-real`：尚未核验原始论文全文，不作为一手综述复现 |
 
 ## 1 功能定位与适用范围
 
