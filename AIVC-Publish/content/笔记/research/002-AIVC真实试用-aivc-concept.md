@@ -57,16 +57,6 @@ evidence: "自编综述 §1.3–1.5；Cell 2024 / 2026 原文待补；content/�
 
 ## 4 证据链与图表说明
 
-出图命令与自检：
-
-```powershell
-cd AIVC-Publish/content/素材/research/002-aivc-concept
-python make_figs.py
-python "$HOME\.workbuddy\skills\bioSkills-figure-quality\check_figs.py" make_figs.py
-```
-
-出图自检结果：`TOTAL FAILS = 0`。两张都是结构示意图，坐标无物理单位，不含测量数据点。
-
 **能力阶梯（L0–L4）。** 综述给了一个五级阶梯来避免把 demo 当产品：L0 表征较成熟；L1 静态扰动预测已有可用系统，但对弱效应、未见扰动不稳；L2 跨上下文、组合、时序是 2026 年主战场，细胞背景特异性仍明显缺失；L3 因果机制与可解释处于早期；L4 闭环设计与虚拟临床只有个案验证。一句判断：L1 能用，L2 攻关，L3–L4 还是示范。这张阶梯表是定性分级，不是测量分数，000 总纲里也用了同一套。
 
 **未覆盖（诚实标注）：** 未逐字通读 Cell 2024 路线图与 Cell 2026 VCWM 原文，术语和模块命名来自综述转述。要一手引用，需回到两篇 Cell 原文核对。本篇没有跑任何模型，也没有引入新的实验数据。

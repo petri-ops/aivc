@@ -72,19 +72,6 @@ VCC 是围绕扰动响应预测的公开评测。2026 年这一届的任务是�
 
 ## 4 证据链与图表说明
 
-数据核对路径与出图命令：
-
-```powershell
-# 一手来源：Arc Institute 官方总结
-# 原文快照：papers/originals/VCC2026_wrapup.source.md
-# HTML 快照：papers/originals/VCC2026_wrapup.html
-cd AIVC-Publish/content/素材/research/001-vcc-baseline
-python make_figs.py
-python "$HOME\.workbuddy\skills\bioSkills-figure-quality\check_figs.py" make_figs.py
-```
-
-出图自检结果：`TOTAL FAILS = 0`。三张图全部由官方公布的数值生成，数据点保持原值，无插值。
-
 **跨细胞系相似度差距。** 模型预测的跨系余弦相似度落在 0.77 到 0.89 的区间，实测跨系只有 0.55，同系重复实验则是 0.91 到 0.95 的区间。细胞系特异成分的模型斜率仅 0.02 到 0.13，重复实验为 1.02。官方判断是：细胞系特异的响应部分正是虚拟细胞模型要超越其他系统的关键，而它目前基本缺失。
 
 ![相似度差距](../../素材/research/001-vcc-baseline/fig2_similarity_gap.png)

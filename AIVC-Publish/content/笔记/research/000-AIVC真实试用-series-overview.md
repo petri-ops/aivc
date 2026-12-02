@@ -59,15 +59,6 @@ evidence: "AIVC-Notes K-MOD-001 / P-L0-001 / P-L1-001 / P-L1-002；VCC 官方总
 
 ## 4 证据链与图表说明
 
-```powershell
-# 两张图均为结构图，不含测量数据
-cd AIVC-Publish/content/素材/research/000-series-overview
-python make_figs.py
-python "$HOME\.workbuddy\skills\bioSkills-figure-quality\check_figs.py" make_figs.py
-```
-
-出图自检结果：`TOTAL FAILS = 0`。图 1 的三层与图 2 的阶梯状态均来自工作区既有结构与 `K-MOD-001`，没有新增数据点。
-
 **未覆盖（诚实标注）：** 本篇不运行任何模型，也不重算评测指标；分层与阅读顺序是编辑判断，不是实验结论。能力阶梯的定性位置来自 `AIVC-Notes` 知识块，若要更新需先修订该块的版本与修正历史，再同步本篇图 2。
 
 ## 5 实践要点

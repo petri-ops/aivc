@@ -78,18 +78,6 @@ evidence: "papers/originals/OmniVCBench.source.md；papers/OmniVCBench_arXiv2026
 
 ## 4 证据链与图表说明
 
-数据核对路径与出图命令：
-
-```powershell
-# 一手来源：论文 PDF 抽取文本
-# 本地：AIVC-Publish/papers/OmniVCBench_extracted.txt
-cd AIVC-Publish/content/素材/papers/010-omnivcbench
-python make_figs.py
-python "$HOME\.workbuddy\skills\bioSkills-figure-quality\check_figs.py" make_figs.py
-```
-
-出图自检结果：`TOTAL FAILS = 0`。所有数字来自论文原文，数据点保持原值。
-
 **口径差异（保留，不混用）：** 旧笔记写「开源模型 MCQ 约 15.9%–30.5%」，论文原文 Table 2 和 §4.2 明确写的是 15.9%–33.8%，上限来自 Qwen3-VL-8B 的 33.8%。30.5% 对应的是 Qwen3-VL-4B，疑为旧笔记取了个别模型当上限。本篇按一手论文口径用 33.8%，旧值弃用，这里记一笔以免后续混用。
 
 **未覆盖（诚实标注）：** 没有下载 6077 题数据集重跑评测，也没有复现 AIVC-Judge 的打分流程。图表是论文原文数值的可视化，不是独立评测结果。

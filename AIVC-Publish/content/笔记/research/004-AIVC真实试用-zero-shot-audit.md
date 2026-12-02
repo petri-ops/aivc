@@ -58,19 +58,6 @@ VCC 2026 反复强调一个设定：零样本跨细胞系，测试细胞系不�
 
 ## 4 证据链与图表说明
 
-数据核对路径与出图命令：
-
-```powershell
-# 一手来源：Arc Institute 官方总结
-# 原文快照：papers/originals/VCC2026_wrapup.source.md
-# HTML 快照：papers/originals/VCC2026_wrapup.html
-cd AIVC-Publish/content/素材/research/004-zero-shot-audit
-python make_figs.py
-python "$HOME\.workbuddy\skills\bioSkills-figure-quality\check_figs.py" make_figs.py
-```
-
-出图自检结果：`TOTAL FAILS = 0`。两张图全部由官方公布的数值生成，数据点保持原值，区间用范围线表示，无插值。
-
 **未覆盖（诚实标注）：** 没有重跑赛事提交，也没有独立核对 Replogle 与 X-Atlas 的原始筛选矩阵，靶点覆盖数字来自官方总结。官方口径区分「靶点在别的数据集里测过」和「在目标细胞系里测过」，本篇沿用这个区分，不把前者当成后者，也不把两者混成一个「零样本」。
 
 ## 5 实践要点

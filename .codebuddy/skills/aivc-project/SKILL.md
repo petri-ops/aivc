@@ -185,6 +185,7 @@ Publishing content must not create new K/P IDs or metric claims; it may referenc
 - No navigation page or AI-generated structure diagram counted as a formal article.
 - No `source-check` status without original-source verification and a saved source snapshot.
 - No key figure replaced by a generated chart without labeling the generated chart as repro/visualization.
+- No data-verification paths, shell commands, check output, SHA256, or local snapshot paths in reader-facing article正文; keep them in GitHub source files and repro transcripts.
 - No `full-real` status for source verification until the original source is checked; use `source-check` or `partial-real`.
 - No deleting IDs; deprecate with tombstone.
 - No raw data, virtualenvs, or large binaries in git.

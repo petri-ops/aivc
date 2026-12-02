@@ -63,6 +63,7 @@ Rules:
   - PDF source → PDF SHA256 + rendered figure/table pages under `content/素材/**/originals/`.
 - Include key original figures/pages in the article when the argument depends on them; label generated charts as repro/visualization.
 - Use the section title `证据链与图表说明`, not `严格复现`: articles should explain source levels and figure provenance, not imply that the benchmark or experiment was re-run.
+- Do **not** put data-verification paths, shell commands, `check_figs` output, SHA256 values, or local snapshot paths in the reader-facing article body. Those belong in `papers/originals/`, `repro_transcript.txt`, and the GitHub repository. Article正文只保留自然来源说明、原文图注和必要的来源链接。
 - `content/笔记/` holds both long-form trial notes and XHS正文 drafts.
 - `output/` is generated only; rebuild via `pipeline/build_lab_site.py` and `pipeline/build_xhs_console.py`.
 - Run `pipeline/check_env.py` before builds; `FAIL` must be zero.
