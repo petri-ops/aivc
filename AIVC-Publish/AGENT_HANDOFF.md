@@ -19,7 +19,7 @@
 - 卡片脚本 `make_cards_matplotlib.py` 折行逻辑改为按视觉宽度（`_vis_width`：中文/全角 1.0、英文数字 0.55），修掉标题末字甩行与来源字段折三行挤底的问题；素材绑定由写死 `fig2_similarity_gap.png` 改为按编号匹配任意 `fig2_*.png`。
 - 出图现状：`content/库/md2card` 已 clone 并完成 `npm install`，5173 可起；Chromium 已安装，Python Playwright 尚未装好（自检 WARN，不阻塞）。当前卡片改用 `pipeline/make_cards_matplotlib.py` 从正文 md 直接排版生成（每篇 5 张 1080×1440），已通过人工看图复核。需要四主题卡片时，装好 playwright 后仍可用 `trial2xhs.py` 覆盖生成。
 - 当前自检：`PASS=13 WARN=5 FAIL=0`；5 个 WARN 为 bcftools/samtools/bgzip/tabix/playwright 可选链路。
-- 已完成 008「跑不赢基线不是失败」：首篇 `code-practice`，基于 DatlingerBock2021 真实数据 L1 基线结果；双文件 + 三张结果图 + 5 张卡片均完成，机检 0/0。
+- 已完成 008「跑不赢基线不是失败」：首篇 `code-practice`，完整复盘 DatlingerBock2021 真实数据 L1 基线实践；包含实践流程图、指标对比图、PDS 随机水平图与 5 张卡片，机检 0/0。
 - `trial2xhs.py` / `serve_console.py` 的解释器已改为 `sys.executable`，不再绑定固定的 managed venv。
 
 ## 前置条件

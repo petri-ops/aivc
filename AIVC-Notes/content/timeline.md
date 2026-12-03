@@ -33,4 +33,4 @@
 - 原文复核规则加入 skill：正式 `source-check` 文章必须保存原文快照 / SHA256，关键图表使用原文图并标注，程序图标为 repro/visualization。
 - 001 / 004 接入 VCC 2026 官方 HTML 快照、`.source.md` 与官方关键图；010 接入 OmniVCBench PDF SHA256、Figure 1/2 与 Table 2 原页截图。
 - 固化全局一致性规则：文章修改必须同步双文件、选题清单、README、AGENT_HANDOFF、时间线与相关规则；新增 `pipeline/check_sync.py`，CI 与 Pages 构建前执行一致性门禁。
-- 完成 008「跑不赢基线不是失败」：首篇 `code-practice`，解读 DatlingerBock2021 真实数据上的 L1 基线结果；mean-delta 在共享响应上获胜，PDS 停在随机水平。
+- 完成并重写 008「跑不赢基线不是失败」：首篇 `code-practice`，完整复盘 DatlingerBock2021 真实数据上的 L1 基线实践；包含数据切分、两个基线、五类指标和结果边界。

@@ -34,6 +34,31 @@ def finish(fig, ax, name, xlim=None):
     print("saved", target)
 
 
+def fig0_workflow():
+    fig, ax = plt.subplots(figsize=(10.5, 3.2))
+    ax.set_xlim(0, 10.6)
+    ax.set_ylim(0, 3)
+    ax.axis("off")
+
+    steps = [
+        (0.2, "real subset", "8,200 cells\n2,000 genes\n40 perturbations", GREY),
+        (2.3, "split by perturbation", "30 train\n10 held-out\nno cell-level leakage", CELADON),
+        (4.4, "build two baselines", "no-change\nmean-delta", BRICK),
+        (6.5, "score predictions", "MSE / MAE\nPearson d / PDS\nDEG overlap", CELADON),
+        (8.6, "interpret boundary", "shared response yes\nspecific identity no", INK),
+    ]
+    for x, title, body, color in steps:
+        ax.add_patch(plt.Rectangle((x, 0.55), 1.75, 1.85, facecolor="white", edgecolor=color, lw=2))
+        ax.text(x + 0.12, 2.05, title, fontsize=10, color=color, fontweight="bold", va="top")
+        ax.text(x + 0.12, 1.25, body, fontsize=8.2, color=INK, va="center")
+        if x < 8:
+            ax.annotate("", xy=(x + 2.12, 1.48), xytext=(x + 1.82, 1.48),
+                        arrowprops=dict(arrowstyle="->", color=GREY, lw=1.4))
+
+    ax.set_title("008 baseline-first practice workflow", fontsize=12, color=INK, fontweight="bold")
+    finish(fig, ax, "fig0_workflow.png")
+
+
 def fig1_metric_shift():
     metrics = ["MSE", "MAE", "Pearson d", "DEG overlap"]
     no_change = [0.0119, 0.0799, 0.0000, 0.0000]
@@ -94,6 +119,7 @@ def fig3_pds_random_level():
 
 
 if __name__ == "__main__":
+    fig0_workflow()
     fig1_metric_shift()
     fig2_error_and_overlap()
     fig3_pds_random_level()

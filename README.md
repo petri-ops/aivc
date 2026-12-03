@@ -154,7 +154,7 @@ python pipeline/check_env.py
 # WARN 为 bcftools/samtools/bgzip/tabix/playwright 可选链路，不阻塞出图/机检/建站
 ```
 
-已完成六篇文章包，按真实性分级计数：000 是 `navigation` 系列导航页，不算正式文章；001 / 004 / 010 是 `source-check` 正式文章；002 是 `partial-real`，原始 Cell 综述尚未核验；008「跑不赢基线不是失败」是首篇 `code-practice`，基于真实扰动数据上的 L1 基线结果做结果解读。结构图只作为内部示意，不作为证据图。
+已完成六篇文章包，按真实性分级计数：000 是 `navigation` 系列导航页，不算正式文章；001 / 004 / 010 是 `source-check` 正式文章；002 是 `partial-real`，原始 Cell 综述尚未核验；008「跑不赢基线不是失败」是首篇 `code-practice`，完整记录真实扰动数据上的 L1 基线实践：数据切分、两个基线、五类指标、结果边界。结构图只作为内部示意，不作为证据图。
 
 每篇均为双文件笔记（深度稿 + 小红书正文）+ 自带素材目录 + 5 张 1080×1440 卡片。`gate_lint.py` 全部 ERROR=0 WARN=0，发布台 records=6、卡片 30 张，站点 6 篇笔记页。000 固定为系列导航页，后续选题按 `content/选题清单.md` 的 P1/P2 顺延。
 

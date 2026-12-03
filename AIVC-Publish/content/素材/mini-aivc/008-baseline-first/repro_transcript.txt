@@ -24,6 +24,7 @@ Interpretation boundary
   PDS 0.1 equals random level for 10 held-out perturbations.
 
 Figures
+  fig0_workflow.png
   fig1_baseline_metric_shift.png
   fig2_error_deg_gain.png
   fig3_pds_random_level.png
