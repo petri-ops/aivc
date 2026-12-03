@@ -32,7 +32,7 @@ source: "DatlingerBock2021, scPerturb v1.1；Mini-AIVC L1 真实数据基线"
 | 目的 | 复述这次基线实践的设计、执行和结果边界 |
 | 实践 | 按扰动切分真实数据，搭建并比较 no-change 与 mean-delta |
 | 来源 | DatlingerBock2021, scPerturb v1.1；Mini-AIVC L1 真实数据基线 |
-| 边界 | 这是基线复盘，不是模型训练结果 |
+| 边界 | 未训练模型；只计算和比较 no-change 与 mean-delta 两个解析基线 |
 
 ## 1 这次到底想验证什么
 

@@ -52,3 +52,13 @@ status: done
 cd Mini-AIVC
 python scripts/reproduce.py R-L1-001-20261201T121237
 ```
+
+## 8. 脚本索引
+
+- 基线执行：`Mini-AIVC/trainer/train_l1.py`
+- CLI 入口：`Mini-AIVC/scripts/run_stage.py`
+- 扰动切分与 delta 构造：`Mini-AIVC/dataset/perturbations.py`
+- h5ad 子集构建：`Mini-AIVC/dataset/norman.py`
+- 真实数据配置：`Mini-AIVC/configs/l1_datlinger2021.yaml`
+- 运行证据：`Mini-AIVC/out/R-L1-001-20261201T121237/reproduce.lock.json`
+- 发布侧出图：`AIVC-Publish/content/素材/mini-aivc/008-baseline-first/make_figs.py`
