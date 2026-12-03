@@ -1,0 +1,33 @@
+008 baseline-first · internal source record
+==========================================
+
+Internal evidence only. Do not copy paths, commands, checksums, or self-check text into reader-facing articles.
+
+Machine evidence
+  Mini-AIVC/out/R-L1-001-20261201T121237/report_card.json
+  Mini-AIVC/out/R-L1-001-20261201T121237/reproduce.lock.json
+  AIVC-Notes/content/practice/L1/P-L1-002-datlinger-real-data.md
+
+Data source
+  DatlingerBock2021, scPerturb v1.1, Zenodo record 7278143
+  MD5 in lock: 5cfbcb4770e9c859a07b2cc44fd12066
+
+Values used in figures
+  no_change: MSE 0.011922216447763626, MAE 0.0799485591500532,
+             Pearson delta 0.0, PDS 0.1, DEG overlap 0.0
+  mean_delta: MSE 0.006337852535239263, MAE 0.058105074399664225,
+              Pearson delta 0.6852465020044735, PDS 0.1,
+              DEG overlap 0.2048196471571085
+
+Interpretation boundary
+  Baseline comparison on a deterministic real-data subset. No model training.
+  PDS 0.1 equals random level for 10 held-out perturbations.
+
+Figures
+  fig1_baseline_metric_shift.png
+  fig2_error_deg_gain.png
+  fig3_pds_random_level.png
+
+程序化自检
+  python "$HOME\.workbuddy\skills\bioSkills-figure-quality\check_figs.py" make_figs.py
+  TOTAL FAILS = 0   (2026-12-03)

@@ -154,9 +154,9 @@ python pipeline/check_env.py
 # WARN 为 bcftools/samtools/bgzip/tabix/playwright 可选链路，不阻塞出图/机检/建站
 ```
 
-已完成 P0 五篇文章包，但按真实性分级重新计数：000 是 `navigation` 系列导航页，不算正式文章；001 / 004 / 010 是 `source-check` 正式文章；002 是 `partial-real`，原始 Cell 综述尚未核验；当前还没有 `code-practice` 文章，008 是下一篇。结构图只作为内部示意，不作为证据图。
+已完成六篇文章包，按真实性分级计数：000 是 `navigation` 系列导航页，不算正式文章；001 / 004 / 010 是 `source-check` 正式文章；002 是 `partial-real`，原始 Cell 综述尚未核验；008「跑不赢基线不是失败」是首篇 `code-practice`，基于真实扰动数据上的 L1 基线结果做结果解读。结构图只作为内部示意，不作为证据图。
 
-每篇均为双文件笔记（深度稿 + 小红书正文）+ 自带素材目录（`make_figs.py` + `repro_transcript.txt` + 真实数据图）+ 5 张 1080×1440 卡片。`gate_lint.py` 全部 ERROR=0 WARN=0，`check_figs` TOTAL FAILS=0，发布台 records=5、卡片 25 张，站点 5 篇笔记页。000 固定为系列开篇，后续选题按 `content/选题清单.md` 的 P1/P2 顺延。
+每篇均为双文件笔记（深度稿 + 小红书正文）+ 自带素材目录 + 5 张 1080×1440 卡片。`gate_lint.py` 全部 ERROR=0 WARN=0，发布台 records=6、卡片 30 张，站点 6 篇笔记页。000 固定为系列导航页，后续选题按 `content/选题清单.md` 的 P1/P2 顺延。
 
 出图默认走 `pipeline/make_cards_matplotlib.py`（不依赖浏览器，折行按视觉宽度计算）；md2card 已 clone、`npm install` 完成、5173 可起，Chromium 已安装，Playwright 尚未装好，因此四主题卡片链路暂未跑通。选题清单中 010 的开源 MCQ 上限已按论文原文修正为 33.8%，旧值 30.5% 记为弃用口径。
 

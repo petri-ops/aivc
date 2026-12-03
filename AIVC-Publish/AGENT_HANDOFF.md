@@ -7,7 +7,7 @@
 - `content/选题清单.md` 共 14 条选题（P0/P1/P2），VCC 2026 数字采用笔记中的官方总结口径。
 - `pipeline/` 现有 11 个脚本（环境自检、文案机检、站点生成、matplotlib 卡片、出图编排、md2card 驱动、出图兜底、旧版切图、封面卡、发布台生成、发布台服务）+ 1 个样式模块 `site_assets.py`。
 - `content/笔记/` 已建 `research/`、`mini-aivc/`、`papers/` 三个分类；正式笔记数量以目录实际内容为准（模板 `_TEMPLATE-*` 不计数）。
-- `output/` 为纯产物，可随时由 `pipeline/` 重建；当前站点已生成 5 篇笔记，发布台 records=5、25 张卡片。
+- `output/` 为纯产物，可随时由 `pipeline/` 重建；当前站点已生成 6 篇笔记，发布台 records=6、30 张卡片。
 - 已完成 000 系列导航页：概念层 / 证据层 / 实践层三层框架，图 1 三层地图 + 图 2 L0–L4 阶梯（定性，非测量）；两篇机检 0/0，`check_figs` 0 FAILS，5 张卡片，发布台可识别。000 状态为 `navigation`，不算正式文章；图 2 明确为内部结构示意，不作为证据图。001 是第一篇正式文章（`source-check`）。逐篇核对后已补文章卡字段。
 - 卡片脚本 `make_cards_matplotlib.py` 已从正文 md 读取卡片字段：`封面栏目` / `封面大字` / `封面来源` / `结语金句`（不填则用默认值）；`gate_lint.py` 已把这些字段纳入元数据豁免。
 - 已完成 P0-001：双文件笔记 `001-AIVC真实试用-vcc-baseline.md` / `001-AIVC小红书-vcc-baseline-正文.md`；素材目录 `content/素材/research/001-vcc-baseline/` 自带三张官方数据图、出图脚本与 `repro_transcript.txt`；两篇 `gate_lint` 均 ERROR=0 WARN=0，`check_figs` TOTAL FAILS=0。
@@ -19,6 +19,7 @@
 - 卡片脚本 `make_cards_matplotlib.py` 折行逻辑改为按视觉宽度（`_vis_width`：中文/全角 1.0、英文数字 0.55），修掉标题末字甩行与来源字段折三行挤底的问题；素材绑定由写死 `fig2_similarity_gap.png` 改为按编号匹配任意 `fig2_*.png`。
 - 出图现状：`content/库/md2card` 已 clone 并完成 `npm install`，5173 可起；Chromium 已安装，Python Playwright 尚未装好（自检 WARN，不阻塞）。当前卡片改用 `pipeline/make_cards_matplotlib.py` 从正文 md 直接排版生成（每篇 5 张 1080×1440），已通过人工看图复核。需要四主题卡片时，装好 playwright 后仍可用 `trial2xhs.py` 覆盖生成。
 - 当前自检：`PASS=13 WARN=5 FAIL=0`；5 个 WARN 为 bcftools/samtools/bgzip/tabix/playwright 可选链路。
+- 已完成 008「跑不赢基线不是失败」：首篇 `code-practice`，基于 DatlingerBock2021 真实数据 L1 基线结果；双文件 + 三张结果图 + 5 张卡片均完成，机检 0/0。
 - `trial2xhs.py` / `serve_console.py` 的解释器已改为 `sys.executable`，不再绑定固定的 managed venv。
 
 ## 前置条件
